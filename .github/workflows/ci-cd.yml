@@ -38,19 +38,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
-    # MySQL effimero con le credenziali attese da application.properties
+    # MariaDB effimero con le credenziali attese da application.properties
     # (greenbottledb / root / root). Non sono secret: restano leggibili e
     # permettono di eseguire i test anche sulle PR aperte da fork.
     services:
-      mysql:
-        image: mysql:8.4
+      mariadb:
+        image: mariadb:11.4
         env:
-          MYSQL_DATABASE: greenbottledb
-          MYSQL_ROOT_PASSWORD: root
+          MARIADB_DATABASE: greenbottledb
+          MARIADB_ROOT_PASSWORD: root
+          # L'app si collega via TCP dalla macchina del runner, non dal localhost
+          # del container: senza questo l'accesso di root verrebbe rifiutato.
+          MARIADB_ROOT_HOST: "%"
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
@@ -66,19 +69,19 @@ jobs:
           distribution: temurin
           cache: maven
 
-      # Non si usa il client mysql dell'host: si interroga il container del
+      # Non si usa un client del runner: si interroga il container del
       # service, che è l'unico modo affidabile finché l'healthcheck non passa.
-      - name: Wait for MySQL
+      - name: Wait for MariaDB
         run: |
           for attempt in $(seq 1 30); do
-            if docker exec "${{ job.services.mysql.id }}" mysqladmin ping -uroot -proot --silent; then
-              echo "MySQL is ready."
+            if docker exec "${{ job.services.mariadb.id }}" mariadb-admin ping -uroot -proot --silent; then
+              echo "MariaDB is ready."
               exit 0
             fi
-            echo "Waiting for MySQL ($attempt/30)..."
+            echo "Waiting for MariaDB ($attempt/30)..."
             sleep 5
           done
-          echo "::error::MySQL non è diventato pronto in tempo."
+          echo "::error::MariaDB non è diventato pronto in tempo."
           exit 1
 
       - name: Build & test

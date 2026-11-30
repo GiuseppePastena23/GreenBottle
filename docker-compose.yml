@@ -1,30 +1,33 @@
 services:
-  mysql:
-    image: mysql:8.4
+  mariadb:
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: greenbottledb
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MARIADB_DATABASE: greenbottledb
+      # Riusa la variabile già presente nel .env, così il segreto non va duplicato.
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MARIADB_ROOT_HOST: "%"
     volumes:
-      - mysql-data:/var/lib/mysql
+      - mariadb-data:/var/lib/mysql
       - ./configurationFiles/databaseInit.sql:/docker-entrypoint-initdb.d/01-databaseInit.sql:ro
       - ./configurationFiles/databasePopulator.sql:/docker-entrypoint-initdb.d/02-databasePopulator.sql:ro
+      - ./configurationFiles/database-mariadb.sql:/docker-entrypoint-initdb.d/03-database-mariadb.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 15s
       timeout: 10s
       retries: 40
-      start_period: 600s
+      start_period: 60s
 
   app:
     build: .
     image: greenbottle-app:latest
     restart: unless-stopped
     depends_on:
-      mysql:
+      mariadb:
         condition: service_healthy
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/greenbottledb
+      SPRING_DATASOURCE_URL: jdbc:mariadb://mariadb:3306/greenbottledb
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-${MYSQL_ROOT_PASSWORD}}
       GREENBOTTLE_SECURITY_ENCRYPTION_KEY: ${GREENBOTTLE_SECURITY_ENCRYPTION_KEY}
@@ -41,4 +44,4 @@ services:
       - app
 
 volumes:
-  mysql-data:
+  mariadb-data:

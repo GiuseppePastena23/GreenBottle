@@ -1,0 +1,12 @@
+version: 3
+
+# La cartella docs/ contiene Javadoc e report JaCoCo generati: al suo interno ci sono i file
+# legali di OpenJDK (GPLv2 + Classpath Exception), i font DejaVu (Bitstream Vera) e gli asset
+# EPL-2.0 di JaCoCo. Non sono codice dell'applicazione e non finiscono nel jar: senza questa
+# esclusione compaiono come licenze del progetto.
+paths:
+  exclude:
+    - ./docs
+    - ./target
+    - ./files
+    - ./.cloud-attachments
