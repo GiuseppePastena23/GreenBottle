@@ -1,12 +1,25 @@
 version: 3
 
-# La cartella docs/ contiene Javadoc e report JaCoCo generati: al suo interno ci sono i file
-# legali di OpenJDK (GPLv2 + Classpath Exception), i font DejaVu (Bitstream Vera) e gli asset
-# EPL-2.0 di JaCoCo. Non sono codice dell'applicazione e non finiscono nel jar: senza questa
-# esclusione compaiono come licenze del progetto.
+# paths.exclude filtra i target di analisi (Maven, npm, ...), non la scansione delle licenze
+# di primo livello: quella continua a leggere tutti i file del repository. Per questo la
+# cartella docs/ va esclusa due volte. Al suo interno ci sono i file legali di OpenJDK
+# (GPLv2 + Classpath Exception), i font DejaVu (Bitstream Vera) e gli asset EPL-2.0 di JaCoCo.
+# Non sono codice dell'applicazione e non finiscono nel jar.
 paths:
   exclude:
     - ./docs
     - ./target
     - ./files
     - ./.cloud-attachments
+
+vendoredDependencies:
+  licenseScanPathFilters:
+    exclude:
+      - "docs/**"
+      - "**/docs/**"
+      - "target/**"
+      - "**/target/**"
+      - "files/**"
+      - "**/files/**"
+      - ".cloud-attachments/**"
+      - "**/.cloud-attachments/**"

@@ -61,6 +61,8 @@
 		<dependency>
 			<groupId>org.mariadb.jdbc</groupId>
 			<artifactId>mariadb-java-client</artifactId>
+			<!-- Stessa versione gestita dal BOM del parent: esplicita per gli strumenti che non riescono a risolverlo -->
+			<version>3.4.1</version>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
