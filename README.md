@@ -1,4 +1,6 @@
 # GreenBottle
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FGiuseppePastena23%2FGreenBottle.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FGiuseppePastena23%2FGreenBottle?ref=badge_shield)
+
 
 <p align = "center">
   <img src = "https://github.com/losor2002/GreenBottle/blob/master/src/main/resources/static/img/Logo.png" width="256" height="256">
@@ -88,3 +90,7 @@ With Docker Compose, copy `.env.example` to `.env`, fill in the values and run
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).
+
+
+## License
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FGiuseppePastena23%2FGreenBottle.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FGiuseppePastena23%2FGreenBottle?ref=badge_large)
