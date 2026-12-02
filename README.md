@@ -1,4 +1,5 @@
 # GreenBottle
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FGiuseppePastena23%2FGreenBottle.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FGiuseppePastena23%2FGreenBottle?ref=badge_shield)
 
 <p align = "center">
   <img src = "https://github.com/losor2002/GreenBottle/blob/master/src/main/resources/static/img/Logo.png" width="256" height="256">
@@ -29,7 +30,7 @@ courses of Computer Science at University of Salerno.
 * **Michael Marino**                 - *Developer*         - [Miky1071](https://github.com/Miky1071)
 * **Giovanni Ruocco**                - *Developer*         - [GiRuni](https://github.com/GiRuni)
 * **Pasquale Muraca**                - *Developer*         - [PasqualeMuraca](https://github.com/PasqualeMuraca)
-* **Pietro D'antuono**               - *Developer*         - [PDant17](https://github.com/PDant17)
+* **Pietro D'Antuono**               - *Developer*         - [PDant17](https://github.com/PDant17)
 * **Stefano Cozzolino**              - *Developer*         - [Ser1zard](https://github.com/Ser1zard)
 * **Fabio Catello Ponticelli**       - *Developer*         - [Boh0263](https://github.com/Boh0263)
 * **Giuseppe Pastena**               - *Developer*         - [GiuseppePastena23](https://github.com/GiuseppePastena23)
@@ -49,7 +50,7 @@ In this section we introduce technical information and installing guides!
 
 Follow these steps:
 
-1. Download and start MySQL 8.0.42;
+1. Download and start MariaDB;
 2. Download Java SE 21;
 3. Clone this repo;
 4. Go into GreenBottle directory;
@@ -59,7 +60,7 @@ Follow these steps:
    `GREENBOTTLE_SECURITY_ENCRYPTION_KEY` variable takes precedence over it.
    Without the key the application refuses to start;
 6. Run `./mwnw (or .\mvnw.cmd if you're on windows) clean package` and wait for maven to build;
-7. Open and run configurationFiles/databaseInit.sql on MySQL workbench;
+7. Open and run configurationFiles/databaseInit.sql in MariaDB;
 8. Run `java -jar target/GreenBottle-1.0.jar –spring.datasource.password="<password_database>"
    –spring.datasource.username="<username_database>"`;
 9. Optionally, you can run configurationFiles/databasePopulator.sql to populate the Database with default entities;
@@ -88,3 +89,7 @@ With Docker Compose, copy `.env.example` to `.env`, fill in the values and run
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).
+
+
+## License
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FGiuseppePastena23%2FGreenBottle.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FGiuseppePastena23%2FGreenBottle?ref=badge_large)
