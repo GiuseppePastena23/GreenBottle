@@ -35,3 +35,7 @@ start.bat
 
 ### Docker ###
 .env
+
+# JMeter run artifacts (regenerated, can be hundreds of MB)
+*.jtl
+jmeter.log

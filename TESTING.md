@@ -1,9 +1,8 @@
 # Come riprodurre le misure
 
 Questa guida spiega come rilanciare le misure registrate in `sse-reports/`: test automatici, JMH,
-JMeter ed EnergiBridge. Non ripete il racconto della campagna (metodo, discussione e limiti stanno
-in `sezioni_jmeter_energibridge.md`); serve a chi deve rifare le prove e confrontarle con i risultati
-versionati.
+JMeter ed EnergiBridge. Non ripete il racconto della campagna (metodo, discussione e limiti): serve a
+chi deve rifare le prove e confrontarle con i risultati versionati.
 
 Le due campagne corrispondono a due commit: la baseline è `3b7cce4`, la versione ottimizzata è
 `4a4b442`. Per rimisurare una campagna va ricostruita l'applicazione a quel commit: piani di test e
@@ -151,7 +150,42 @@ vanno ignorate: `Delta` è l'intervallo di campionamento, e `CORE0_ENERGY` va in
 negativi e salti di decine di migliaia di joule). Il contatore è di package e comprende anche
 generatore di carico e database: il confronto va fatto **per richiesta**, mai per singola run.
 
-## 7. Dove finiscono i risultati
+## 7. Gli altri strumenti
+
+Le schermate degli strumenti di analisi non hanno un comando da rilanciare: si aprono nel browser e si
+salvano a mano. Tre di loro analizzano **pagine** e richiedono l'applicazione raggiungibile da
+Internet, ed è per questo che il `docker-compose.yml` include il servizio `cloudflared`: un tunnel
+Cloudflare espone l'applicazione su `https://greenbottle.online`. Gli altri tre analizzano il codice
+o le dipendenze e non hanno bisogno del sito acceso.
+
+**Website Carbon** (websitecarbon.com): si incolla l'URL `https://greenbottle.online` e si salva la
+schermata del risultato, che riporta il rating (da A+ a F), i grammi di CO₂ per visita, la percentuale
+di siti più pesanti e la data dell'analisi. Una cattura per campagna, sulla home.
+
+**EcoIndex** (ecoindex.fr): stessa pagina e stesso URL, con punteggio su 100, peso trasferito, numero
+di richieste e numero di elementi DOM, ognuno confrontato con mediana e target. Tre schermate per
+campagna, perché punteggio e dettagli stanno in sezioni diverse della pagina.
+
+**GreenIT** (greenit-analysis.com): analizza più pagine in una sola scansione, quindi per ogni
+campagna sono state date in pasto home, catalogo, login e abbonamento. Le schermate riportano per
+pagina i punteggi e le priorità d'azione; nella baseline la scansione è stata ripetuta due volte per
+pagina (otto immagini), negli improvements una sola (quattro).
+
+**Creedengo** (SonarQube con il plugin Creedengo): analisi statica dell'intero progetto dal server
+SonarQube. Nella baseline le schermate mostrano le regole con i conteggi (331 `Variable can be made
+const`, 4 `Avoid Spring repository call`, 1 `orElseGet instead of orElse`); negli improvements la
+pagina del progetto riporta `No Issues, Hooray!`, zero problemi aperti e zero accettati. La quality
+gate resta `Failed` per una condizione sul *new code* (coverage 2,8% su 759 righe), non per problemi
+rimasti aperti.
+
+**Fossa**: scansione delle dipendenze e delle licenze sul repository, con le schermate del report.
+
+**Guido**: analisi statica del codice Java, due schermate per campagna.
+
+Tutte le catture sono state fatte a mano, sulla build di ciascuna campagna, senza modificare il codice
+fra una schermata e l'altra.
+
+## 8. Dove finiscono i risultati
 
 ```
 sse-reports/
@@ -167,7 +201,7 @@ sse-reports/
   `report/summary_before_after.html`, che confronta le due run.
 - Gli altri strumenti contengono le schermate, con nomi `<strumento>-<before|after>_<n>`.
 
-## 8. Cosa non è riproducibile
+## 9. Cosa non è riproducibile
 
 - La riga di comando EnergiBridge della campagna non è stata conservata: quella della sezione 6 è la
   forma equivalente con i flag della 0.0.7.
