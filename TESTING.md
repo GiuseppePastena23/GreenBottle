@@ -225,12 +225,4 @@ sse-reports/
   `report/summary_before_after.html`, che confronta le due run.
 - Gli altri strumenti contengono le schermate, con nomi `<strumento>-<before|after>_<n>`.
 
-## 9. Cosa non è riproducibile
 
-- La riga di comando EnergiBridge della campagna non è stata conservata: quella della sezione 6 è la
-  forma equivalente con i flag della 0.0.7.
-- Lo script Python che aggregava `statistics.json` e i CSV in tabelle è andato perso con `clean`
-  (stava in `target/`): i numeri aggregati restano nei documenti della campagna e nei `metadata.txt`.
-- Le misure dipendono dalla macchina (CPU, JDK, MariaDB in container, client e server sullo stesso
-  host): i valori assoluti non sono trasferibili, mentre i rapporti fra le due campagne restano
-  validi perché misurati nelle stesse condizioni.
