@@ -1,0 +1,40 @@
+EnergiBridge Backend Measurement Metadata
+----------------------------------------
+Date: 2026-11-16 18:43:03
+Command: EnergyBridge CLI, campionamento 200 ms — 60 s di idle, poi 5 run da 60 s
+EnergiBridge directory: non versionato (eseguibile esterno per Windows)
+Duration (seconds): 60 (idle) + 5 x 60 (carico)
+Output directory: files/sse-reports/improvements/energibridge/
+JAR file: target/greenbottle-0.0.1-SNAPSHOT.jar (4a4b442)
+
+System Metadata
+-------------------------
+CPU Model:      AMD Ryzen 7 7800X3D 8-Core Processor
+CPU Cores:      16 (8 core, SMT)
+Total Memory:   31Gi
+OS:             Microsoft Windows 11 Pro 10.0.26200
+
+JMeter Test Metadata
+-------------------------
+Start time:  2026-11-16 18:44:26
+End time:    2026-11-16 18:50:55
+JMX file:    load_testing_2.jmx
+Runs:        5 x 60 s (pausa ~10 s tra una run e l'altra)
+
+Thread Groups:
+-------------------------
+TG1 -> threads: 50, ramp-up: 5, duration: 60, delay: 0
+
+Endpoints used:
+-------------------------
+/home
+/catalogo
+/catalogo?idCategoria=1&prezzoMin=1&prezzoMax=50
+/prodotto?id=${id}
+/productImg?id=${prodottoId}
+
+Notes:
+-------------------------
+Commit:        4a4b442 (improvements)
+Database:      MySQL 8.4 (Docker, greenbottledb)
+Setup:         JMeter, applicazione e MySQL sulla stessa macchina

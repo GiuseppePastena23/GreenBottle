@@ -1,0 +1,2061 @@
+PS C:\Users\pasquale\Documents\GitHub\Peppe\GreenBottle> .\mvnw.cmd clean package -Pbenchmarks -DskipTests
+
+PS C:\Users\pasquale\Documents\GitHub\Peppe\GreenBottle> java '-Djmh.ignoreLock=true' -jar 'target\greenbottle-0.0.1-SNAPSHOT-benchmarks.jar' '-l'
+Benchmarks:
+it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniConId
+it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniTransienti
+it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.decrypt
+it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.encrypt
+it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.equalsProdotti
+it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.hashCodeProdotto
+it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveId
+it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveProdotto
+it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormNonValido
+it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormValido
+it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.addToCarrelloProdottoEsistente
+it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.clearCarrello
+it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.removeFromCarrello
+it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello
+it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiAbbonamento
+it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiOrdine
+
+PS C:\Users\pasquale\Documents\GitHub\Peppe\GreenBottle> java -Djmh.ignoreLock=true -jar target\greenbottle-0.0.1-SNAPSHOT-benchmarks.jar | Tee-Object -FilePath raw_new.txt
+# WARNING: JMH lock is ignored by user request, make sure no other JMH instances are running
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniConId
+# Parameters: (numeroComposizioni = 10)
+
+# Run progress: 0,00% complete, ETA 00:14:20
+# Fork: 1 of 2
+# Warmup Iteration   1: 0,131 us/op
+# Warmup Iteration   2: 0,117 us/op
+# Warmup Iteration   3: 0,120 us/op
+# Warmup Iteration   4: 0,121 us/op
+# Warmup Iteration   5: 0,120 us/op
+Iteration   1: 0,119 us/op
+Iteration   2: 0,120 us/op
+Iteration   3: 0,120 us/op
+Iteration   4: 0,119 us/op
+Iteration   5: 0,119 us/op
+
+# Run progress: 1,16% complete, ETA 00:14:45
+# Fork: 2 of 2
+# Warmup Iteration   1: 0,132 us/op
+# Warmup Iteration   2: 0,119 us/op
+# Warmup Iteration   3: 0,127 us/op
+# Warmup Iteration   4: 0,128 us/op
+# Warmup Iteration   5: 0,137 us/op
+Iteration   1: 0,126 us/op
+Iteration   2: 0,126 us/op
+Iteration   3: 0,125 us/op
+Iteration   4: 0,128 us/op
+Iteration   5: 0,126 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniConId":
+  0,123 ┬▒(99.9%) 0,006 us/op [Average]
+  (min, avg, max) = (0,119, 0,123, 0,128), stdev = 0,004
+  CI (99.9%): [0,117, 0,129] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniConId
+# Parameters: (numeroComposizioni = 100)
+
+# Run progress: 2,33% complete, ETA 00:14:33
+# Fork: 1 of 2
+# Warmup Iteration   1: 1,749 us/op
+# Warmup Iteration   2: 1,612 us/op
+# Warmup Iteration   3: 1,647 us/op
+# Warmup Iteration   4: 1,629 us/op
+# Warmup Iteration   5: 1,640 us/op
+Iteration   1: 1,636 us/op
+Iteration   2: 1,631 us/op
+Iteration   3: 1,644 us/op
+Iteration   4: 1,680 us/op
+Iteration   5: 1,649 us/op
+
+# Run progress: 3,49% complete, ETA 00:14:24
+# Fork: 2 of 2
+# Warmup Iteration   1: 1,773 us/op
+# Warmup Iteration   2: 1,665 us/op
+# Warmup Iteration   3: 1,689 us/op
+# Warmup Iteration   4: 1,679 us/op
+# Warmup Iteration   5: 1,671 us/op
+Iteration   1: 1,668 us/op
+Iteration   2: 1,673 us/op
+Iteration   3: 1,674 us/op
+Iteration   4: 1,677 us/op
+Iteration   5: 1,683 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniConId":
+  1,662 ┬▒(99.9%) 0,030 us/op [Average]
+  (min, avg, max) = (1,631, 1,662, 1,683), stdev = 0,020
+  CI (99.9%): [1,632, 1,691] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniConId
+# Parameters: (numeroComposizioni = 1000)
+
+# Run progress: 4,65% complete, ETA 00:14:12
+# Fork: 1 of 2
+# Warmup Iteration   1: 16,760 us/op
+# Warmup Iteration   2: 15,263 us/op
+# Warmup Iteration   3: 15,419 us/op
+# Warmup Iteration   4: 15,992 us/op
+# Warmup Iteration   5: 15,770 us/op
+Iteration   1: 15,802 us/op
+Iteration   2: 15,654 us/op
+Iteration   3: 16,017 us/op
+Iteration   4: 15,785 us/op
+Iteration   5: 15,681 us/op
+
+# Run progress: 5,81% complete, ETA 00:14:02
+# Fork: 2 of 2
+# Warmup Iteration   1: 16,506 us/op
+# Warmup Iteration   2: 15,929 us/op
+# Warmup Iteration   3: 16,339 us/op
+# Warmup Iteration   4: 15,809 us/op
+# Warmup Iteration   5: 16,602 us/op
+Iteration   1: 16,493 us/op
+Iteration   2: 16,620 us/op
+Iteration   3: 17,060 us/op
+Iteration   4: 16,615 us/op
+Iteration   5: 16,520 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniConId":
+  16,225 ┬▒(99.9%) 0,748 us/op [Average]
+  (min, avg, max) = (15,654, 16,225, 17,060), stdev = 0,495
+  CI (99.9%): [15,477, 16,972] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniTransienti
+# Parameters: (numeroComposizioni = 10)
+
+# Run progress: 6,98% complete, ETA 00:13:51
+# Fork: 1 of 2
+# Warmup Iteration   1: 0,132 us/op
+# Warmup Iteration   2: 0,120 us/op
+# Warmup Iteration   3: 0,124 us/op
+# Warmup Iteration   4: 0,124 us/op
+# Warmup Iteration   5: 0,130 us/op
+Iteration   1: 0,123 us/op
+Iteration   2: 0,124 us/op
+Iteration   3: 0,124 us/op
+Iteration   4: 0,125 us/op
+Iteration   5: 0,126 us/op
+
+# Run progress: 8,14% complete, ETA 00:13:40
+# Fork: 2 of 2
+# Warmup Iteration   1: 0,132 us/op
+# Warmup Iteration   2: 0,121 us/op
+# Warmup Iteration   3: 0,126 us/op
+# Warmup Iteration   4: 0,123 us/op
+# Warmup Iteration   5: 0,128 us/op
+Iteration   1: 0,124 us/op
+Iteration   2: 0,125 us/op
+Iteration   3: 0,124 us/op
+Iteration   4: 0,124 us/op
+Iteration   5: 0,123 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniTransienti":
+  0,124 ┬▒(99.9%) 0,001 us/op [Average]
+  (min, avg, max) = (0,123, 0,124, 0,126), stdev = 0,001
+  CI (99.9%): [0,123, 0,126] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniTransienti
+# Parameters: (numeroComposizioni = 100)
+
+# Run progress: 9,30% complete, ETA 00:13:30
+# Fork: 1 of 2
+# Warmup Iteration   1: 1,841 us/op
+# Warmup Iteration   2: 1,773 us/op
+# Warmup Iteration   3: 1,754 us/op
+# Warmup Iteration   4: 1,763 us/op
+# Warmup Iteration   5: 1,768 us/op
+Iteration   1: 1,768 us/op
+Iteration   2: 1,807 us/op
+Iteration   3: 1,760 us/op
+Iteration   4: 1,757 us/op
+Iteration   5: 1,778 us/op
+
+# Run progress: 10,47% complete, ETA 00:13:20
+# Fork: 2 of 2
+# Warmup Iteration   1: 1,857 us/op
+# Warmup Iteration   2: 1,747 us/op
+# Warmup Iteration   3: 1,741 us/op
+# Warmup Iteration   4: 1,754 us/op
+# Warmup Iteration   5: 1,754 us/op
+Iteration   1: 1,770 us/op
+Iteration   2: 1,756 us/op
+Iteration   3: 1,740 us/op
+Iteration   4: 1,759 us/op
+Iteration   5: 1,760 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniTransienti":
+  1,765 ┬▒(99.9%) 0,027 us/op [Average]
+  (min, avg, max) = (1,740, 1,765, 1,807), stdev = 0,018
+  CI (99.9%): [1,739, 1,792] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniTransienti
+# Parameters: (numeroComposizioni = 1000)
+
+# Run progress: 11,63% complete, ETA 00:13:09
+# Fork: 1 of 2
+# Warmup Iteration   1: 27,716 us/op
+# Warmup Iteration   2: 25,820 us/op
+# Warmup Iteration   3: 25,052 us/op
+# Warmup Iteration   4: 26,058 us/op
+# Warmup Iteration   5: 26,201 us/op
+Iteration   1: 26,535 us/op
+Iteration   2: 25,632 us/op
+Iteration   3: 25,540 us/op
+Iteration   4: 25,700 us/op
+Iteration   5: 25,612 us/op
+
+# Run progress: 12,79% complete, ETA 00:12:59
+# Fork: 2 of 2
+# Warmup Iteration   1: 27,142 us/op
+# Warmup Iteration   2: 26,690 us/op
+# Warmup Iteration   3: 24,999 us/op
+# Warmup Iteration   4: 25,515 us/op
+# Warmup Iteration   5: 25,532 us/op
+Iteration   1: 26,564 us/op
+Iteration   2: 26,070 us/op
+Iteration   3: 25,545 us/op
+Iteration   4: 26,307 us/op
+Iteration   5: 25,844 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.ComposizioneHashSetBenchmark.inserisciComposizioniTransienti":
+  25,935 ┬▒(99.9%) 0,613 us/op [Average]
+  (min, avg, max) = (25,540, 25,935, 26,564), stdev = 0,406
+  CI (99.9%): [25,322, 26,548] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.decrypt
+# Parameters: (lunghezzaTesto = 8)
+
+# Run progress: 13,95% complete, ETA 00:12:48
+# Fork: 1 of 2
+# Warmup Iteration   1: 2,827 us/op
+# Warmup Iteration   2: 2,090 us/op
+# Warmup Iteration   3: 2,102 us/op
+# Warmup Iteration   4: 2,071 us/op
+# Warmup Iteration   5: 2,071 us/op
+Iteration   1: 2,121 us/op
+Iteration   2: 2,154 us/op
+Iteration   3: 2,093 us/op
+Iteration   4: 2,083 us/op
+Iteration   5: 2,100 us/op
+
+# Run progress: 15,12% complete, ETA 00:12:38
+# Fork: 2 of 2
+# Warmup Iteration   1: 2,730 us/op
+# Warmup Iteration   2: 2,076 us/op
+# Warmup Iteration   3: 2,068 us/op
+# Warmup Iteration   4: 2,082 us/op
+# Warmup Iteration   5: 2,104 us/op
+Iteration   1: 2,073 us/op
+Iteration   2: 2,068 us/op
+Iteration   3: 2,075 us/op
+Iteration   4: 2,056 us/op
+Iteration   5: 2,080 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.decrypt":
+  2,090 ┬▒(99.9%) 0,044 us/op [Average]
+  (min, avg, max) = (2,056, 2,090, 2,154), stdev = 0,029
+  CI (99.9%): [2,047, 2,134] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.decrypt
+# Parameters: (lunghezzaTesto = 64)
+
+# Run progress: 16,28% complete, ETA 00:12:28
+# Fork: 1 of 2
+# Warmup Iteration   1: 2,935 us/op
+# Warmup Iteration   2: 2,141 us/op
+# Warmup Iteration   3: 2,129 us/op
+# Warmup Iteration   4: 2,155 us/op
+# Warmup Iteration   5: 2,176 us/op
+Iteration   1: 2,131 us/op
+Iteration   2: 2,229 us/op
+Iteration   3: 2,127 us/op
+Iteration   4: 2,119 us/op
+Iteration   5: 2,179 us/op
+
+# Run progress: 17,44% complete, ETA 00:12:18
+# Fork: 2 of 2
+# Warmup Iteration   1: 2,994 us/op
+# Warmup Iteration   2: 2,121 us/op
+# Warmup Iteration   3: 2,125 us/op
+# Warmup Iteration   4: 2,198 us/op
+# Warmup Iteration   5: 2,186 us/op
+Iteration   1: 2,805 us/op
+Iteration   2: 2,905 us/op
+Iteration   3: 2,570 us/op
+Iteration   4: 3,337 us/op
+Iteration   5: 3,110 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.decrypt":
+  2,551 ┬▒(99.9%) 0,695 us/op [Average]
+  (min, avg, max) = (2,119, 2,551, 3,337), stdev = 0,460
+  CI (99.9%): [1,856, 3,247] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.decrypt
+# Parameters: (lunghezzaTesto = 512)
+
+# Run progress: 18,60% complete, ETA 00:12:07
+# Fork: 1 of 2
+# Warmup Iteration   1: 3,190 us/op
+# Warmup Iteration   2: 2,481 us/op
+# Warmup Iteration   3: 2,444 us/op
+# Warmup Iteration   4: 2,391 us/op
+# Warmup Iteration   5: 2,397 us/op
+Iteration   1: 2,372 us/op
+Iteration   2: 2,389 us/op
+Iteration   3: 2,399 us/op
+Iteration   4: 2,449 us/op
+Iteration   5: 2,381 us/op
+
+# Run progress: 19,77% complete, ETA 00:11:57
+# Fork: 2 of 2
+# Warmup Iteration   1: 3,210 us/op
+# Warmup Iteration   2: 2,433 us/op
+# Warmup Iteration   3: 2,517 us/op
+# Warmup Iteration   4: 2,630 us/op
+# Warmup Iteration   5: 2,437 us/op
+Iteration   1: 2,454 us/op
+Iteration   2: 2,443 us/op
+Iteration   3: 2,441 us/op
+Iteration   4: 2,482 us/op
+Iteration   5: 2,470 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.decrypt":
+  2,428 ┬▒(99.9%) 0,060 us/op [Average]
+  (min, avg, max) = (2,372, 2,428, 2,482), stdev = 0,039
+  CI (99.9%): [2,368, 2,487] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.encrypt
+# Parameters: (lunghezzaTesto = 8)
+
+# Run progress: 20,93% complete, ETA 00:11:47
+# Fork: 1 of 2
+# Warmup Iteration   1: 3,888 us/op
+# Warmup Iteration   2: 2,939 us/op
+# Warmup Iteration   3: 2,942 us/op
+# Warmup Iteration   4: 2,946 us/op
+# Warmup Iteration   5: 2,945 us/op
+Iteration   1: 2,943 us/op
+Iteration   2: 2,920 us/op
+Iteration   3: 3,029 us/op
+Iteration   4: 2,973 us/op
+Iteration   5: 2,938 us/op
+
+# Run progress: 22,09% complete, ETA 00:11:37
+# Fork: 2 of 2
+# Warmup Iteration   1: 4,284 us/op
+# Warmup Iteration   2: 3,042 us/op
+# Warmup Iteration   3: 2,942 us/op
+# Warmup Iteration   4: 2,937 us/op
+# Warmup Iteration   5: 2,959 us/op
+Iteration   1: 2,939 us/op
+Iteration   2: 2,923 us/op
+Iteration   3: 2,963 us/op
+Iteration   4: 2,958 us/op
+Iteration   5: 2,962 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.encrypt":
+  2,955 ┬▒(99.9%) 0,048 us/op [Average]
+  (min, avg, max) = (2,920, 2,955, 3,029), stdev = 0,031
+  CI (99.9%): [2,907, 3,002] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.encrypt
+# Parameters: (lunghezzaTesto = 64)
+
+# Run progress: 23,26% complete, ETA 00:11:26
+# Fork: 1 of 2
+# Warmup Iteration   1: 4,137 us/op
+# Warmup Iteration   2: 3,042 us/op
+# Warmup Iteration   3: 2,971 us/op
+# Warmup Iteration   4: 2,969 us/op
+# Warmup Iteration   5: 2,975 us/op
+Iteration   1: 2,976 us/op
+Iteration   2: 2,999 us/op
+Iteration   3: 2,989 us/op
+Iteration   4: 2,992 us/op
+Iteration   5: 3,002 us/op
+
+# Run progress: 24,42% complete, ETA 00:11:16
+# Fork: 2 of 2
+# Warmup Iteration   1: 4,177 us/op
+# Warmup Iteration   2: 3,032 us/op
+# Warmup Iteration   3: 2,949 us/op
+# Warmup Iteration   4: 2,966 us/op
+# Warmup Iteration   5: 2,978 us/op
+Iteration   1: 2,985 us/op
+Iteration   2: 3,027 us/op
+Iteration   3: 3,006 us/op
+Iteration   4: 2,959 us/op
+Iteration   5: 2,986 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.encrypt":
+  2,992 ┬▒(99.9%) 0,028 us/op [Average]
+  (min, avg, max) = (2,959, 2,992, 3,027), stdev = 0,018
+  CI (99.9%): [2,965, 3,020] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.encrypt
+# Parameters: (lunghezzaTesto = 512)
+
+# Run progress: 25,58% complete, ETA 00:11:05
+# Fork: 1 of 2
+# Warmup Iteration   1: 5,010 us/op
+# Warmup Iteration   2: 3,311 us/op
+# Warmup Iteration   3: 3,287 us/op
+# Warmup Iteration   4: 3,322 us/op
+# Warmup Iteration   5: 3,317 us/op
+Iteration   1: 3,355 us/op
+Iteration   2: 3,330 us/op
+Iteration   3: 3,355 us/op
+Iteration   4: 3,297 us/op
+Iteration   5: 3,327 us/op
+
+# Run progress: 26,74% complete, ETA 00:10:55
+# Fork: 2 of 2
+# Warmup Iteration   1: 5,065 us/op
+# Warmup Iteration   2: 3,419 us/op
+# Warmup Iteration   3: 3,387 us/op
+# Warmup Iteration   4: 3,366 us/op
+# Warmup Iteration   5: 3,288 us/op
+Iteration   1: 3,279 us/op
+Iteration   2: 3,287 us/op
+Iteration   3: 3,257 us/op
+Iteration   4: 3,260 us/op
+Iteration   5: 3,361 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.EncryptorUtilBenchmark.encrypt":
+  3,311 ┬▒(99.9%) 0,060 us/op [Average]
+  (min, avg, max) = (3,257, 3,311, 3,361), stdev = 0,040
+  CI (99.9%): [3,250, 3,371] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.equalsProdotti
+# Parameters: (conCategoria = false)
+
+# Run progress: 27,91% complete, ETA 00:10:44
+# Fork: 1 of 2
+# Warmup Iteration   1: 1,057 ns/op
+# Warmup Iteration   2: 1,061 ns/op
+# Warmup Iteration   3: 1,075 ns/op
+# Warmup Iteration   4: 1,066 ns/op
+# Warmup Iteration   5: 1,073 ns/op
+Iteration   1: 1,087 ns/op
+Iteration   2: 1,073 ns/op
+Iteration   3: 1,070 ns/op
+Iteration   4: 1,067 ns/op
+Iteration   5: 1,078 ns/op
+
+# Run progress: 29,07% complete, ETA 00:10:34
+# Fork: 2 of 2
+# Warmup Iteration   1: 1,065 ns/op
+# Warmup Iteration   2: 1,059 ns/op
+# Warmup Iteration   3: 1,069 ns/op
+# Warmup Iteration   4: 1,110 ns/op
+# Warmup Iteration   5: 1,068 ns/op
+Iteration   1: 1,067 ns/op
+Iteration   2: 1,082 ns/op
+Iteration   3: 1,069 ns/op
+Iteration   4: 1,065 ns/op
+Iteration   5: 1,094 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.equalsProdotti":
+  1,075 ┬▒(99.9%) 0,015 ns/op [Average]
+  (min, avg, max) = (1,065, 1,075, 1,094), stdev = 0,010
+  CI (99.9%): [1,060, 1,090] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.equalsProdotti
+# Parameters: (conCategoria = true)
+
+# Run progress: 30,23% complete, ETA 00:10:23
+# Fork: 1 of 2
+# Warmup Iteration   1: 1,059 ns/op
+# Warmup Iteration   2: 1,060 ns/op
+# Warmup Iteration   3: 1,104 ns/op
+# Warmup Iteration   4: 1,063 ns/op
+# Warmup Iteration   5: 1,065 ns/op
+Iteration   1: 1,073 ns/op
+Iteration   2: 1,074 ns/op
+Iteration   3: 1,071 ns/op
+Iteration   4: 1,070 ns/op
+Iteration   5: 1,070 ns/op
+
+# Run progress: 31,40% complete, ETA 00:10:13
+# Fork: 2 of 2
+# Warmup Iteration   1: 1,073 ns/op
+# Warmup Iteration   2: 1,063 ns/op
+# Warmup Iteration   3: 1,066 ns/op
+# Warmup Iteration   4: 1,081 ns/op
+# Warmup Iteration   5: 1,084 ns/op
+Iteration   1: 1,072 ns/op
+Iteration   2: 1,066 ns/op
+Iteration   3: 1,084 ns/op
+Iteration   4: 1,076 ns/op
+Iteration   5: 1,063 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.equalsProdotti":
+  1,072 ┬▒(99.9%) 0,009 ns/op [Average]
+  (min, avg, max) = (1,063, 1,072, 1,084), stdev = 0,006
+  CI (99.9%): [1,063, 1,081] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.hashCodeProdotto
+# Parameters: (conCategoria = false)
+
+# Run progress: 32,56% complete, ETA 00:10:03
+# Fork: 1 of 2
+# Warmup Iteration   1: 0,825 ns/op
+# Warmup Iteration   2: 0,818 ns/op
+# Warmup Iteration   3: 0,759 ns/op
+# Warmup Iteration   4: 0,766 ns/op
+# Warmup Iteration   5: 0,761 ns/op
+Iteration   1: 0,836 ns/op
+Iteration   2: 0,876 ns/op
+Iteration   3: 0,853 ns/op
+Iteration   4: 0,779 ns/op
+Iteration   5: 0,789 ns/op
+
+# Run progress: 33,72% complete, ETA 00:09:52
+# Fork: 2 of 2
+# Warmup Iteration   1: 0,892 ns/op
+# Warmup Iteration   2: 1,054 ns/op
+# Warmup Iteration   3: 0,791 ns/op
+# Warmup Iteration   4: 0,789 ns/op
+# Warmup Iteration   5: 0,777 ns/op
+Iteration   1: 0,783 ns/op
+Iteration   2: 0,783 ns/op
+Iteration   3: 0,777 ns/op
+Iteration   4: 0,789 ns/op
+Iteration   5: 0,792 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.hashCodeProdotto":
+  0,806 ┬▒(99.9%) 0,053 ns/op [Average]
+  (min, avg, max) = (0,777, 0,806, 0,876), stdev = 0,035
+  CI (99.9%): [0,752, 0,859] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.hashCodeProdotto
+# Parameters: (conCategoria = true)
+
+# Run progress: 34,88% complete, ETA 00:09:42
+# Fork: 1 of 2
+# Warmup Iteration   1: 0,899 ns/op
+# Warmup Iteration   2: 0,868 ns/op
+# Warmup Iteration   3: 0,775 ns/op
+# Warmup Iteration   4: 0,780 ns/op
+# Warmup Iteration   5: 0,778 ns/op
+Iteration   1: 0,777 ns/op
+Iteration   2: 0,782 ns/op
+Iteration   3: 0,778 ns/op
+Iteration   4: 0,773 ns/op
+Iteration   5: 0,775 ns/op
+
+# Run progress: 36,05% complete, ETA 00:09:31
+# Fork: 2 of 2
+# Warmup Iteration   1: 0,841 ns/op
+# Warmup Iteration   2: 0,841 ns/op
+# Warmup Iteration   3: 0,780 ns/op
+# Warmup Iteration   4: 0,780 ns/op
+# Warmup Iteration   5: 0,779 ns/op
+Iteration   1: 0,791 ns/op
+Iteration   2: 0,779 ns/op
+Iteration   3: 0,774 ns/op
+Iteration   4: 0,778 ns/op
+Iteration   5: 0,775 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.hashCodeProdotto":
+  0,778 ┬▒(99.9%) 0,008 ns/op [Average]
+  (min, avg, max) = (0,773, 0,778, 0,791), stdev = 0,005
+  CI (99.9%): [0,770, 0,786] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveId
+# Parameters: (conCategoria = false)
+
+# Run progress: 37,21% complete, ETA 00:09:21
+# Fork: 1 of 2
+# Warmup Iteration   1: 2,822 ns/op
+# Warmup Iteration   2: 2,969 ns/op
+# Warmup Iteration   3: 2,652 ns/op
+# Warmup Iteration   4: 2,657 ns/op
+# Warmup Iteration   5: 2,652 ns/op
+Iteration   1: 2,648 ns/op
+Iteration   2: 2,670 ns/op
+Iteration   3: 2,661 ns/op
+Iteration   4: 2,647 ns/op
+Iteration   5: 2,667 ns/op
+
+# Run progress: 38,37% complete, ETA 00:09:10
+# Fork: 2 of 2
+# Warmup Iteration   1: 3,463 ns/op
+# Warmup Iteration   2: 2,752 ns/op
+# Warmup Iteration   3: 2,705 ns/op
+# Warmup Iteration   4: 2,750 ns/op
+# Warmup Iteration   5: 2,708 ns/op
+Iteration   1: 2,722 ns/op
+Iteration   2: 2,684 ns/op
+Iteration   3: 2,692 ns/op
+Iteration   4: 2,690 ns/op
+Iteration   5: 2,687 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveId":
+  2,677 ┬▒(99.9%) 0,035 ns/op [Average]
+  (min, avg, max) = (2,647, 2,677, 2,722), stdev = 0,023
+  CI (99.9%): [2,642, 2,712] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveId
+# Parameters: (conCategoria = true)
+
+# Run progress: 39,53% complete, ETA 00:09:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 2,871 ns/op
+# Warmup Iteration   2: 2,954 ns/op
+# Warmup Iteration   3: 2,652 ns/op
+# Warmup Iteration   4: 2,647 ns/op
+# Warmup Iteration   5: 2,848 ns/op
+Iteration   1: 2,656 ns/op
+Iteration   2: 2,644 ns/op
+Iteration   3: 2,654 ns/op
+Iteration   4: 2,651 ns/op
+Iteration   5: 2,644 ns/op
+
+# Run progress: 40,70% complete, ETA 00:08:50
+# Fork: 2 of 2
+# Warmup Iteration   1: 2,782 ns/op
+# Warmup Iteration   2: 2,752 ns/op
+# Warmup Iteration   3: 2,698 ns/op
+# Warmup Iteration   4: 2,681 ns/op
+# Warmup Iteration   5: 2,680 ns/op
+Iteration   1: 2,686 ns/op
+Iteration   2: 2,679 ns/op
+Iteration   3: 2,700 ns/op
+Iteration   4: 2,701 ns/op
+Iteration   5: 2,748 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveId":
+  2,676 ┬▒(99.9%) 0,051 ns/op [Average]
+  (min, avg, max) = (2,644, 2,676, 2,748), stdev = 0,034
+  CI (99.9%): [2,626, 2,727] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveProdotto
+# Parameters: (conCategoria = false)
+
+# Run progress: 41,86% complete, ETA 00:08:39
+# Fork: 1 of 2
+# Warmup Iteration   1: 4,627 ns/op
+# Warmup Iteration   2: 4,334 ns/op
+# Warmup Iteration   3: 4,307 ns/op
+# Warmup Iteration   4: 3,232 ns/op
+# Warmup Iteration   5: 3,227 ns/op
+Iteration   1: 3,218 ns/op
+Iteration   2: 3,204 ns/op
+Iteration   3: 3,189 ns/op
+Iteration   4: 3,224 ns/op
+Iteration   5: 3,209 ns/op
+
+# Run progress: 43,02% complete, ETA 00:08:29
+# Fork: 2 of 2
+# Warmup Iteration   1: 4,498 ns/op
+# Warmup Iteration   2: 4,452 ns/op
+# Warmup Iteration   3: 3,255 ns/op
+# Warmup Iteration   4: 3,339 ns/op
+# Warmup Iteration   5: 3,244 ns/op
+Iteration   1: 3,282 ns/op
+Iteration   2: 3,268 ns/op
+Iteration   3: 3,252 ns/op
+Iteration   4: 3,259 ns/op
+Iteration   5: 3,233 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveProdotto":
+  3,234 ┬▒(99.9%) 0,046 ns/op [Average]
+  (min, avg, max) = (3,189, 3,234, 3,282), stdev = 0,030
+  CI (99.9%): [3,188, 3,280] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveProdotto
+# Parameters: (conCategoria = true)
+
+# Run progress: 44,19% complete, ETA 00:08:18
+# Fork: 1 of 2
+# Warmup Iteration   1: 4,509 ns/op
+# Warmup Iteration   2: 4,463 ns/op
+# Warmup Iteration   3: 3,229 ns/op
+# Warmup Iteration   4: 3,251 ns/op
+# Warmup Iteration   5: 3,272 ns/op
+Iteration   1: 3,265 ns/op
+Iteration   2: 3,267 ns/op
+Iteration   3: 3,273 ns/op
+Iteration   4: 3,264 ns/op
+Iteration   5: 3,236 ns/op
+
+# Run progress: 45,35% complete, ETA 00:08:08
+# Fork: 2 of 2
+# Warmup Iteration   1: 4,581 ns/op
+# Warmup Iteration   2: 4,359 ns/op
+# Warmup Iteration   3: 3,229 ns/op
+# Warmup Iteration   4: 3,226 ns/op
+# Warmup Iteration   5: 3,195 ns/op
+Iteration   1: 3,230 ns/op
+Iteration   2: 3,231 ns/op
+Iteration   3: 3,243 ns/op
+Iteration   4: 3,222 ns/op
+Iteration   5: 3,223 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.ProdottoHashingBenchmark.lookupConChiaveProdotto":
+  3,245 ┬▒(99.9%) 0,030 ns/op [Average]
+  (min, avg, max) = (3,222, 3,245, 3,273), stdev = 0,020
+  CI (99.9%): [3,215, 3,275] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormNonValido
+
+# Run progress: 46,51% complete, ETA 00:07:57
+# Fork: 1 of 2
+# Warmup Iteration   1: 12:58:50.477 [it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormNonValido-jmh-worker-1] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 0.0.1-SNAPSHOT
+8,155 us/op
+# Warmup Iteration   2: 4,537 us/op
+# Warmup Iteration   3: 4,608 us/op
+# Warmup Iteration   4: 4,429 us/op
+# Warmup Iteration   5: 4,456 us/op
+Iteration   1: 4,432 us/op
+Iteration   2: 4,449 us/op
+Iteration   3: 4,442 us/op
+Iteration   4: 4,435 us/op
+Iteration   5: 4,431 us/op
+
+# Run progress: 47,67% complete, ETA 00:07:47
+# Fork: 2 of 2
+# Warmup Iteration   1: 12:59:01.086 [it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormNonValido-jmh-worker-1] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 0.0.1-SNAPSHOT
+8,203 us/op
+# Warmup Iteration   2: 4,555 us/op
+# Warmup Iteration   3: 4,487 us/op
+# Warmup Iteration   4: 4,526 us/op
+# Warmup Iteration   5: 4,515 us/op
+Iteration   1: 4,535 us/op
+Iteration   2: 4,793 us/op
+Iteration   3: 4,490 us/op
+Iteration   4: 4,500 us/op
+Iteration   5: 4,502 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormNonValido":
+  4,501 ┬▒(99.9%) 0,165 us/op [Average]
+  (min, avg, max) = (4,431, 4,501, 4,793), stdev = 0,109
+  CI (99.9%): [4,336, 4,666] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormValido
+
+# Run progress: 48,84% complete, ETA 00:07:37
+# Fork: 1 of 2
+# Warmup Iteration   1: 12:59:11.693 [it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormValido-jmh-worker-1] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 0.0.1-SNAPSHOT
+8,642 us/op
+# Warmup Iteration   2: 5,850 us/op
+# Warmup Iteration   3: 5,895 us/op
+# Warmup Iteration   4: 5,745 us/op
+# Warmup Iteration   5: 5,837 us/op
+Iteration   1: 5,760 us/op
+Iteration   2: 5,729 us/op
+Iteration   3: 5,795 us/op
+Iteration   4: 5,806 us/op
+Iteration   5: 5,773 us/op
+
+# Run progress: 50,00% complete, ETA 00:07:27
+# Fork: 2 of 2
+# Warmup Iteration   1: 12:59:22.293 [it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormValido-jmh-worker-1] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 0.0.1-SNAPSHOT
+9,509 us/op
+# Warmup Iteration   2: 5,776 us/op
+# Warmup Iteration   3: 5,788 us/op
+# Warmup Iteration   4: 5,810 us/op
+# Warmup Iteration   5: 5,817 us/op
+Iteration   1: 5,780 us/op
+Iteration   2: 5,845 us/op
+Iteration   3: 5,834 us/op
+Iteration   4: 5,783 us/op
+Iteration   5: 5,773 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.RegistrazioneFormBenchmark.validateFormValido":
+  5,788 ┬▒(99.9%) 0,052 us/op [Average]
+  (min, avg, max) = (5,729, 5,788, 5,845), stdev = 0,034
+  CI (99.9%): [5,736, 5,840] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.addToCarrelloProdottoEsistente
+# Parameters: (prodottiNelCarrello = 1)
+
+# Run progress: 51,16% complete, ETA 00:07:17
+# Fork: 1 of 2
+# Warmup Iteration   1: 12,143 ns/op
+# Warmup Iteration   2: 12,066 ns/op
+# Warmup Iteration   3: 15,061 ns/op
+# Warmup Iteration   4: 15,201 ns/op
+# Warmup Iteration   5: 15,406 ns/op
+Iteration   1: 15,245 ns/op
+Iteration   2: 15,063 ns/op
+Iteration   3: 14,985 ns/op
+Iteration   4: 15,304 ns/op
+Iteration   5: 15,074 ns/op
+
+# Run progress: 52,33% complete, ETA 00:07:06
+# Fork: 2 of 2
+# Warmup Iteration   1: 11,947 ns/op
+# Warmup Iteration   2: 12,089 ns/op
+# Warmup Iteration   3: 14,927 ns/op
+# Warmup Iteration   4: 14,835 ns/op
+# Warmup Iteration   5: 14,885 ns/op
+Iteration   1: 14,985 ns/op
+Iteration   2: 15,571 ns/op
+Iteration   3: 14,788 ns/op
+Iteration   4: 14,854 ns/op
+Iteration   5: 15,469 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.addToCarrelloProdottoEsistente":
+  15,134 ┬▒(99.9%) 0,389 ns/op [Average]
+  (min, avg, max) = (14,788, 15,134, 15,571), stdev = 0,257
+  CI (99.9%): [14,745, 15,523] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.addToCarrelloProdottoEsistente
+# Parameters: (prodottiNelCarrello = 10)
+
+# Run progress: 53,49% complete, ETA 00:06:56
+# Fork: 1 of 2
+# Warmup Iteration   1: 12,817 ns/op
+# Warmup Iteration   2: 11,624 ns/op
+# Warmup Iteration   3: 15,319 ns/op
+# Warmup Iteration   4: 15,152 ns/op
+# Warmup Iteration   5: 15,006 ns/op
+Iteration   1: 15,047 ns/op
+Iteration   2: 15,064 ns/op
+Iteration   3: 15,001 ns/op
+Iteration   4: 15,013 ns/op
+Iteration   5: 14,999 ns/op
+
+# Run progress: 54,65% complete, ETA 00:06:45
+# Fork: 2 of 2
+# Warmup Iteration   1: 12,156 ns/op
+# Warmup Iteration   2: 12,013 ns/op
+# Warmup Iteration   3: 15,119 ns/op
+# Warmup Iteration   4: 15,208 ns/op
+# Warmup Iteration   5: 15,272 ns/op
+Iteration   1: 15,193 ns/op
+Iteration   2: 15,116 ns/op
+Iteration   3: 15,196 ns/op
+Iteration   4: 15,170 ns/op
+Iteration   5: 15,235 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.addToCarrelloProdottoEsistente":
+  15,103 ┬▒(99.9%) 0,136 ns/op [Average]
+  (min, avg, max) = (14,999, 15,103, 15,235), stdev = 0,090
+  CI (99.9%): [14,968, 15,239] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.addToCarrelloProdottoEsistente
+# Parameters: (prodottiNelCarrello = 100)
+
+# Run progress: 55,81% complete, ETA 00:06:35
+# Fork: 1 of 2
+# Warmup Iteration   1: 11,768 ns/op
+# Warmup Iteration   2: 11,866 ns/op
+# Warmup Iteration   3: 14,611 ns/op
+# Warmup Iteration   4: 14,596 ns/op
+# Warmup Iteration   5: 14,625 ns/op
+Iteration   1: 14,604 ns/op
+Iteration   2: 14,620 ns/op
+Iteration   3: 14,594 ns/op
+Iteration   4: 15,079 ns/op
+Iteration   5: 14,651 ns/op
+
+# Run progress: 56,98% complete, ETA 00:06:24
+# Fork: 2 of 2
+# Warmup Iteration   1: 12,042 ns/op
+# Warmup Iteration   2: 12,078 ns/op
+# Warmup Iteration   3: 15,251 ns/op
+# Warmup Iteration   4: 15,035 ns/op
+# Warmup Iteration   5: 15,094 ns/op
+Iteration   1: 15,057 ns/op
+Iteration   2: 15,193 ns/op
+Iteration   3: 15,143 ns/op
+Iteration   4: 15,082 ns/op
+Iteration   5: 15,273 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.addToCarrelloProdottoEsistente":
+  14,930 ┬▒(99.9%) 0,418 ns/op [Average]
+  (min, avg, max) = (14,594, 14,930, 15,273), stdev = 0,276
+  CI (99.9%): [14,512, 15,347] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.clearCarrello
+# Parameters: (prodottiNelCarrello = 1)
+
+# Run progress: 58,14% complete, ETA 00:06:14
+# Fork: 1 of 2
+# Warmup Iteration   1: 28,672 ns/op
+# Warmup Iteration   2: 27,702 ns/op
+# Warmup Iteration   3: 28,021 ns/op
+# Warmup Iteration   4: 27,927 ns/op
+# Warmup Iteration   5: 27,812 ns/op
+Iteration   1: 27,750 ns/op
+Iteration   2: 28,314 ns/op
+Iteration   3: 27,661 ns/op
+Iteration   4: 27,922 ns/op
+Iteration   5: 28,296 ns/op
+
+# Run progress: 59,30% complete, ETA 00:06:04
+# Fork: 2 of 2
+# Warmup Iteration   1: 27,962 ns/op
+# Warmup Iteration   2: 28,024 ns/op
+# Warmup Iteration   3: 27,645 ns/op
+# Warmup Iteration   4: 27,926 ns/op
+# Warmup Iteration   5: 27,820 ns/op
+Iteration   1: 28,047 ns/op
+Iteration   2: 27,936 ns/op
+Iteration   3: 28,287 ns/op
+Iteration   4: 28,175 ns/op
+Iteration   5: 27,713 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.clearCarrello":
+  28,010 ┬▒(99.9%) 0,380 ns/op [Average]
+  (min, avg, max) = (27,661, 28,010, 28,314), stdev = 0,252
+  CI (99.9%): [27,630, 28,390] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.clearCarrello
+# Parameters: (prodottiNelCarrello = 10)
+
+# Run progress: 60,47% complete, ETA 00:05:53
+# Fork: 1 of 2
+# Warmup Iteration   1: 28,549 ns/op
+# Warmup Iteration   2: 27,708 ns/op
+# Warmup Iteration   3: 27,640 ns/op
+# Warmup Iteration   4: 27,387 ns/op
+# Warmup Iteration   5: 27,601 ns/op
+Iteration   1: 27,532 ns/op
+Iteration   2: 27,755 ns/op
+Iteration   3: 27,636 ns/op
+Iteration   4: 27,314 ns/op
+Iteration   5: 27,698 ns/op
+
+# Run progress: 61,63% complete, ETA 00:05:43
+# Fork: 2 of 2
+# Warmup Iteration   1: 28,314 ns/op
+# Warmup Iteration   2: 28,166 ns/op
+# Warmup Iteration   3: 27,877 ns/op
+# Warmup Iteration   4: 27,537 ns/op
+# Warmup Iteration   5: 27,414 ns/op
+Iteration   1: 27,677 ns/op
+Iteration   2: 27,308 ns/op
+Iteration   3: 27,573 ns/op
+Iteration   4: 27,838 ns/op
+Iteration   5: 27,523 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.clearCarrello":
+  27,585 ┬▒(99.9%) 0,264 ns/op [Average]
+  (min, avg, max) = (27,308, 27,585, 27,838), stdev = 0,174
+  CI (99.9%): [27,322, 27,849] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.clearCarrello
+# Parameters: (prodottiNelCarrello = 100)
+
+# Run progress: 62,79% complete, ETA 00:05:32
+# Fork: 1 of 2
+# Warmup Iteration   1: 96,818 ns/op
+# Warmup Iteration   2: 86,865 ns/op
+# Warmup Iteration   3: 86,508 ns/op
+# Warmup Iteration   4: 86,661 ns/op
+# Warmup Iteration   5: 88,058 ns/op
+Iteration   1: 87,460 ns/op
+Iteration   2: 88,664 ns/op
+Iteration   3: 86,729 ns/op
+Iteration   4: 86,343 ns/op
+Iteration   5: 86,341 ns/op
+
+# Run progress: 63,95% complete, ETA 00:05:22
+# Fork: 2 of 2
+# Warmup Iteration   1: 95,238 ns/op
+# Warmup Iteration   2: 87,148 ns/op
+# Warmup Iteration   3: 86,329 ns/op
+# Warmup Iteration   4: 87,281 ns/op
+# Warmup Iteration   5: 86,412 ns/op
+Iteration   1: 86,499 ns/op
+Iteration   2: 86,210 ns/op
+Iteration   3: 87,042 ns/op
+Iteration   4: 86,466 ns/op
+Iteration   5: 86,775 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.clearCarrello":
+  86,853 ┬▒(99.9%) 1,117 ns/op [Average]
+  (min, avg, max) = (86,210, 86,853, 88,664), stdev = 0,739
+  CI (99.9%): [85,735, 87,970] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.removeFromCarrello
+# Parameters: (prodottiNelCarrello = 1)
+
+# Run progress: 65,12% complete, ETA 00:05:11
+# Fork: 1 of 2
+# Warmup Iteration   1: 27,115 ns/op
+# Warmup Iteration   2: 25,985 ns/op
+# Warmup Iteration   3: 25,822 ns/op
+# Warmup Iteration   4: 25,848 ns/op
+# Warmup Iteration   5: 25,920 ns/op
+Iteration   1: 25,892 ns/op
+Iteration   2: 25,954 ns/op
+Iteration   3: 25,948 ns/op
+Iteration   4: 25,770 ns/op
+Iteration   5: 25,750 ns/op
+
+# Run progress: 66,28% complete, ETA 00:05:01
+# Fork: 2 of 2
+# Warmup Iteration   1: 26,406 ns/op
+# Warmup Iteration   2: 25,650 ns/op
+# Warmup Iteration   3: 25,058 ns/op
+# Warmup Iteration   4: 25,277 ns/op
+# Warmup Iteration   5: 25,065 ns/op
+Iteration   1: 25,378 ns/op
+Iteration   2: 25,208 ns/op
+Iteration   3: 25,222 ns/op
+Iteration   4: 24,999 ns/op
+Iteration   5: 25,036 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.removeFromCarrello":
+  25,516 ┬▒(99.9%) 0,583 ns/op [Average]
+  (min, avg, max) = (24,999, 25,516, 25,954), stdev = 0,386
+  CI (99.9%): [24,933, 26,099] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.removeFromCarrello
+# Parameters: (prodottiNelCarrello = 10)
+
+# Run progress: 67,44% complete, ETA 00:04:51
+# Fork: 1 of 2
+# Warmup Iteration   1: 26,528 ns/op
+# Warmup Iteration   2: 25,747 ns/op
+# Warmup Iteration   3: 25,281 ns/op
+# Warmup Iteration   4: 25,807 ns/op
+# Warmup Iteration   5: 25,619 ns/op
+Iteration   1: 26,605 ns/op
+Iteration   2: 25,204 ns/op
+Iteration   3: 26,659 ns/op
+Iteration   4: 25,364 ns/op
+Iteration   5: 25,482 ns/op
+
+# Run progress: 68,60% complete, ETA 00:04:40
+# Fork: 2 of 2
+# Warmup Iteration   1: 26,770 ns/op
+# Warmup Iteration   2: 25,826 ns/op
+# Warmup Iteration   3: 25,002 ns/op
+# Warmup Iteration   4: 24,963 ns/op
+# Warmup Iteration   5: 25,019 ns/op
+Iteration   1: 25,341 ns/op
+Iteration   2: 25,504 ns/op
+Iteration   3: 25,142 ns/op
+Iteration   4: 25,836 ns/op
+Iteration   5: 25,227 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.removeFromCarrello":
+  25,636 ┬▒(99.9%) 0,847 ns/op [Average]
+  (min, avg, max) = (25,142, 25,636, 26,659), stdev = 0,560
+  CI (99.9%): [24,789, 26,484] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.removeFromCarrello
+# Parameters: (prodottiNelCarrello = 100)
+
+# Run progress: 69,77% complete, ETA 00:04:30
+# Fork: 1 of 2
+# Warmup Iteration   1: 32,914 ns/op
+# Warmup Iteration   2: 26,522 ns/op
+# Warmup Iteration   3: 25,884 ns/op
+# Warmup Iteration   4: 25,521 ns/op
+# Warmup Iteration   5: 25,567 ns/op
+Iteration   1: 25,343 ns/op
+Iteration   2: 25,956 ns/op
+Iteration   3: 25,167 ns/op
+Iteration   4: 25,517 ns/op
+Iteration   5: 25,417 ns/op
+
+# Run progress: 70,93% complete, ETA 00:04:19
+# Fork: 2 of 2
+# Warmup Iteration   1: 33,189 ns/op
+# Warmup Iteration   2: 26,143 ns/op
+# Warmup Iteration   3: 25,495 ns/op
+# Warmup Iteration   4: 24,761 ns/op
+# Warmup Iteration   5: 25,478 ns/op
+Iteration   1: 25,117 ns/op
+Iteration   2: 25,216 ns/op
+Iteration   3: 25,289 ns/op
+Iteration   4: 26,024 ns/op
+Iteration   5: 24,773 ns/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloBenchmark.removeFromCarrello":
+  25,382 ┬▒(99.9%) 0,572 ns/op [Average]
+  (min, avg, max) = (24,773, 25,382, 26,024), stdev = 0,378
+  CI (99.9%): [24,810, 25,954] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello
+# Parameters: (percentualeProdottiPresenti = 100, prodottiNelCarrello = 10)
+
+# Run progress: 72,09% complete, ETA 00:04:09
+# Fork: 1 of 2
+# Warmup Iteration   1: 0,217 us/op
+# Warmup Iteration   2: 0,200 us/op
+# Warmup Iteration   3: 0,198 us/op
+# Warmup Iteration   4: 0,199 us/op
+# Warmup Iteration   5: 0,197 us/op
+Iteration   1: 0,197 us/op
+Iteration   2: 0,200 us/op
+Iteration   3: 0,201 us/op
+Iteration   4: 0,197 us/op
+Iteration   5: 0,196 us/op
+
+# Run progress: 73,26% complete, ETA 00:03:59
+# Fork: 2 of 2
+# Warmup Iteration   1: 0,232 us/op
+# Warmup Iteration   2: 0,217 us/op
+# Warmup Iteration   3: 0,225 us/op
+# Warmup Iteration   4: 0,219 us/op
+# Warmup Iteration   5: 0,215 us/op
+Iteration   1: 0,215 us/op
+Iteration   2: 0,216 us/op
+Iteration   3: 0,216 us/op
+Iteration   4: 0,215 us/op
+Iteration   5: 0,214 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello":
+  0,207 ┬▒(99.9%) 0,014 us/op [Average]
+  (min, avg, max) = (0,196, 0,207, 0,216), stdev = 0,009
+  CI (99.9%): [0,193, 0,220] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello
+# Parameters: (percentualeProdottiPresenti = 100, prodottiNelCarrello = 100)
+
+# Run progress: 74,42% complete, ETA 00:03:48
+# Fork: 1 of 2
+# Warmup Iteration   1: 3,072 us/op
+# Warmup Iteration   2: 2,862 us/op
+# Warmup Iteration   3: 2,811 us/op
+# Warmup Iteration   4: 2,788 us/op
+# Warmup Iteration   5: 2,785 us/op
+Iteration   1: 2,784 us/op
+Iteration   2: 2,771 us/op
+Iteration   3: 2,814 us/op
+Iteration   4: 2,767 us/op
+Iteration   5: 2,770 us/op
+
+# Run progress: 75,58% complete, ETA 00:03:38
+# Fork: 2 of 2
+# Warmup Iteration   1: 3,158 us/op
+# Warmup Iteration   2: 3,036 us/op
+# Warmup Iteration   3: 2,980 us/op
+# Warmup Iteration   4: 2,921 us/op
+# Warmup Iteration   5: 2,887 us/op
+Iteration   1: 2,886 us/op
+Iteration   2: 2,892 us/op
+Iteration   3: 2,885 us/op
+Iteration   4: 2,896 us/op
+Iteration   5: 2,877 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello":
+  2,834 ┬▒(99.9%) 0,087 us/op [Average]
+  (min, avg, max) = (2,767, 2,834, 2,896), stdev = 0,057
+  CI (99.9%): [2,747, 2,921] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello
+# Parameters: (percentualeProdottiPresenti = 100, prodottiNelCarrello = 1000)
+
+# Run progress: 76,74% complete, ETA 00:03:27
+# Fork: 1 of 2
+# Warmup Iteration   1: 33,500 us/op
+# Warmup Iteration   2: 31,538 us/op
+# Warmup Iteration   3: 32,489 us/op
+# Warmup Iteration   4: 31,677 us/op
+# Warmup Iteration   5: 31,587 us/op
+Iteration   1: 32,156 us/op
+Iteration   2: 31,691 us/op
+Iteration   3: 31,562 us/op
+Iteration   4: 31,852 us/op
+Iteration   5: 31,620 us/op
+
+# Run progress: 77,91% complete, ETA 00:03:17
+# Fork: 2 of 2
+# Warmup Iteration   1: 35,387 us/op
+# Warmup Iteration   2: 33,350 us/op
+# Warmup Iteration   3: 32,956 us/op
+# Warmup Iteration   4: 33,508 us/op
+# Warmup Iteration   5: 33,411 us/op
+Iteration   1: 33,317 us/op
+Iteration   2: 34,145 us/op
+Iteration   3: 33,615 us/op
+Iteration   4: 33,720 us/op
+Iteration   5: 33,420 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello":
+  32,710 ┬▒(99.9%) 1,542 us/op [Average]
+  (min, avg, max) = (31,562, 32,710, 34,145), stdev = 1,020
+  CI (99.9%): [31,168, 34,251] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello
+# Parameters: (percentualeProdottiPresenti = 50, prodottiNelCarrello = 10)
+
+# Run progress: 79,07% complete, ETA 00:03:07
+# Fork: 1 of 2
+# Warmup Iteration   1: 0,214 us/op
+# Warmup Iteration   2: 0,199 us/op
+# Warmup Iteration   3: 0,201 us/op
+# Warmup Iteration   4: 0,197 us/op
+# Warmup Iteration   5: 0,198 us/op
+Iteration   1: 0,197 us/op
+Iteration   2: 0,208 us/op
+Iteration   3: 0,196 us/op
+Iteration   4: 0,199 us/op
+Iteration   5: 0,199 us/op
+
+# Run progress: 80,23% complete, ETA 00:02:56
+# Fork: 2 of 2
+# Warmup Iteration   1: 0,213 us/op
+# Warmup Iteration   2: 0,198 us/op
+# Warmup Iteration   3: 0,194 us/op
+# Warmup Iteration   4: 0,195 us/op
+# Warmup Iteration   5: 0,195 us/op
+Iteration   1: 0,196 us/op
+Iteration   2: 0,197 us/op
+Iteration   3: 0,195 us/op
+Iteration   4: 0,194 us/op
+Iteration   5: 0,196 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello":
+  0,198 ┬▒(99.9%) 0,006 us/op [Average]
+  (min, avg, max) = (0,194, 0,198, 0,208), stdev = 0,004
+  CI (99.9%): [0,192, 0,204] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello
+# Parameters: (percentualeProdottiPresenti = 50, prodottiNelCarrello = 100)
+
+# Run progress: 81,40% complete, ETA 00:02:46
+# Fork: 1 of 2
+# Warmup Iteration   1: 1,778 us/op
+# Warmup Iteration   2: 1,657 us/op
+# Warmup Iteration   3: 1,637 us/op
+# Warmup Iteration   4: 1,626 us/op
+# Warmup Iteration   5: 1,674 us/op
+Iteration   1: 1,639 us/op
+Iteration   2: 1,624 us/op
+Iteration   3: 1,634 us/op
+Iteration   4: 1,626 us/op
+Iteration   5: 1,631 us/op
+
+# Run progress: 82,56% complete, ETA 00:02:35
+# Fork: 2 of 2
+# Warmup Iteration   1: 1,771 us/op
+# Warmup Iteration   2: 1,666 us/op
+# Warmup Iteration   3: 1,628 us/op
+# Warmup Iteration   4: 1,650 us/op
+# Warmup Iteration   5: 1,633 us/op
+Iteration   1: 1,634 us/op
+Iteration   2: 1,627 us/op
+Iteration   3: 1,622 us/op
+Iteration   4: 1,619 us/op
+Iteration   5: 1,639 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello":
+  1,630 ┬▒(99.9%) 0,011 us/op [Average]
+  (min, avg, max) = (1,619, 1,630, 1,639), stdev = 0,007
+  CI (99.9%): [1,619, 1,640] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello
+# Parameters: (percentualeProdottiPresenti = 50, prodottiNelCarrello = 1000)
+
+# Run progress: 83,72% complete, ETA 00:02:25
+# Fork: 1 of 2
+# Warmup Iteration   1: 21,133 us/op
+# Warmup Iteration   2: 19,289 us/op
+# Warmup Iteration   3: 19,489 us/op
+# Warmup Iteration   4: 19,760 us/op
+# Warmup Iteration   5: 19,204 us/op
+Iteration   1: 19,505 us/op
+Iteration   2: 19,115 us/op
+Iteration   3: 19,252 us/op
+Iteration   4: 19,201 us/op
+Iteration   5: 19,139 us/op
+
+# Run progress: 84,88% complete, ETA 00:02:15
+# Fork: 2 of 2
+# Warmup Iteration   1: 20,621 us/op
+# Warmup Iteration   2: 19,509 us/op
+# Warmup Iteration   3: 20,533 us/op
+# Warmup Iteration   4: 19,369 us/op
+# Warmup Iteration   5: 19,663 us/op
+Iteration   1: 19,313 us/op
+Iteration   2: 19,283 us/op
+Iteration   3: 19,269 us/op
+Iteration   4: 19,208 us/op
+Iteration   5: 19,492 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.SessionCarrelloRealeBenchmark.getRealCarrello":
+  19,278 ┬▒(99.9%) 0,199 us/op [Average]
+  (min, avg, max) = (19,115, 19,278, 19,505), stdev = 0,132
+  CI (99.9%): [19,079, 19,477] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiAbbonamento
+# Parameters: (numeroDisposizioni = 10)
+
+# Run progress: 86,05% complete, ETA 00:02:04
+# Fork: 1 of 2
+# Warmup Iteration   1: 0,148 us/op
+# Warmup Iteration   2: 0,142 us/op
+# Warmup Iteration   3: 0,136 us/op
+# Warmup Iteration   4: 0,135 us/op
+# Warmup Iteration   5: 0,136 us/op
+Iteration   1: 0,135 us/op
+Iteration   2: 0,134 us/op
+Iteration   3: 0,133 us/op
+Iteration   4: 0,134 us/op
+Iteration   5: 0,136 us/op
+
+# Run progress: 87,21% complete, ETA 00:01:54
+# Fork: 2 of 2
+# Warmup Iteration   1: 0,144 us/op
+# Warmup Iteration   2: 0,137 us/op
+# Warmup Iteration   3: 0,135 us/op
+# Warmup Iteration   4: 0,133 us/op
+# Warmup Iteration   5: 0,136 us/op
+Iteration   1: 0,133 us/op
+Iteration   2: 0,133 us/op
+Iteration   3: 0,134 us/op
+Iteration   4: 0,134 us/op
+Iteration   5: 0,138 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiAbbonamento":
+  0,134 ┬▒(99.9%) 0,002 us/op [Average]
+  (min, avg, max) = (0,133, 0,134, 0,138), stdev = 0,001
+  CI (99.9%): [0,132, 0,137] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiAbbonamento
+# Parameters: (numeroDisposizioni = 100)
+
+# Run progress: 88,37% complete, ETA 00:01:43
+# Fork: 1 of 2
+# Warmup Iteration   1: 2,047 us/op
+# Warmup Iteration   2: 1,905 us/op
+# Warmup Iteration   3: 1,868 us/op
+# Warmup Iteration   4: 1,976 us/op
+# Warmup Iteration   5: 1,900 us/op
+Iteration   1: 1,841 us/op
+Iteration   2: 1,839 us/op
+Iteration   3: 1,868 us/op
+Iteration   4: 1,879 us/op
+Iteration   5: 1,877 us/op
+
+# Run progress: 89,53% complete, ETA 00:01:33
+# Fork: 2 of 2
+# Warmup Iteration   1: 2,018 us/op
+# Warmup Iteration   2: 1,892 us/op
+# Warmup Iteration   3: 1,933 us/op
+# Warmup Iteration   4: 1,890 us/op
+# Warmup Iteration   5: 1,920 us/op
+Iteration   1: 1,872 us/op
+Iteration   2: 1,897 us/op
+Iteration   3: 1,868 us/op
+Iteration   4: 1,880 us/op
+Iteration   5: 1,854 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiAbbonamento":
+  1,868 ┬▒(99.9%) 0,027 us/op [Average]
+  (min, avg, max) = (1,839, 1,868, 1,897), stdev = 0,018
+  CI (99.9%): [1,840, 1,895] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiAbbonamento
+# Parameters: (numeroDisposizioni = 1000)
+
+# Run progress: 90,70% complete, ETA 00:01:23
+# Fork: 1 of 2
+# Warmup Iteration   1: 18,459 us/op
+# Warmup Iteration   2: 17,379 us/op
+# Warmup Iteration   3: 17,195 us/op
+# Warmup Iteration   4: 17,755 us/op
+# Warmup Iteration   5: 17,859 us/op
+Iteration   1: 17,712 us/op
+Iteration   2: 17,681 us/op
+Iteration   3: 17,829 us/op
+Iteration   4: 17,775 us/op
+Iteration   5: 17,744 us/op
+
+# Run progress: 91,86% complete, ETA 00:01:12
+# Fork: 2 of 2
+# Warmup Iteration   1: 18,392 us/op
+# Warmup Iteration   2: 17,770 us/op
+# Warmup Iteration   3: 17,589 us/op
+# Warmup Iteration   4: 18,283 us/op
+# Warmup Iteration   5: 18,131 us/op
+Iteration   1: 18,123 us/op
+Iteration   2: 18,103 us/op
+Iteration   3: 18,435 us/op
+Iteration   4: 18,450 us/op
+Iteration   5: 18,157 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiAbbonamento":
+  18,001 ┬▒(99.9%) 0,443 us/op [Average]
+  (min, avg, max) = (17,681, 18,001, 18,450), stdev = 0,293
+  CI (99.9%): [17,558, 18,444] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiOrdine
+# Parameters: (numeroComposizioni = 10)
+
+# Run progress: 93,02% complete, ETA 00:01:02
+# Fork: 1 of 2
+# Warmup Iteration   1: 0,144 us/op
+# Warmup Iteration   2: 0,138 us/op
+# Warmup Iteration   3: 0,133 us/op
+# Warmup Iteration   4: 0,132 us/op
+# Warmup Iteration   5: 0,134 us/op
+Iteration   1: 0,133 us/op
+Iteration   2: 0,134 us/op
+Iteration   3: 0,133 us/op
+Iteration   4: 0,133 us/op
+Iteration   5: 0,132 us/op
+
+# Run progress: 94,19% complete, ETA 00:00:51
+# Fork: 2 of 2
+# Warmup Iteration   1: 0,143 us/op
+# Warmup Iteration   2: 0,141 us/op
+# Warmup Iteration   3: 0,134 us/op
+# Warmup Iteration   4: 0,134 us/op
+# Warmup Iteration   5: 0,135 us/op
+Iteration   1: 0,135 us/op
+Iteration   2: 0,134 us/op
+Iteration   3: 0,135 us/op
+Iteration   4: 0,134 us/op
+Iteration   5: 0,134 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiOrdine":
+  0,134 ┬▒(99.9%) 0,001 us/op [Average]
+  (min, avg, max) = (0,132, 0,134, 0,135), stdev = 0,001
+  CI (99.9%): [0,132, 0,135] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiOrdine
+# Parameters: (numeroComposizioni = 100)
+
+# Run progress: 95,35% complete, ETA 00:00:41
+# Fork: 1 of 2
+# Warmup Iteration   1: 1,948 us/op
+# Warmup Iteration   2: 1,841 us/op
+# Warmup Iteration   3: 1,802 us/op
+# Warmup Iteration   4: 1,814 us/op
+# Warmup Iteration   5: 1,807 us/op
+Iteration   1: 1,808 us/op
+Iteration   2: 1,832 us/op
+Iteration   3: 1,819 us/op
+Iteration   4: 1,802 us/op
+Iteration   5: 1,808 us/op
+
+# Run progress: 96,51% complete, ETA 00:00:31
+# Fork: 2 of 2
+# Warmup Iteration   1: 1,872 us/op
+# Warmup Iteration   2: 1,770 us/op
+# Warmup Iteration   3: 1,759 us/op
+# Warmup Iteration   4: 1,760 us/op
+# Warmup Iteration   5: 1,760 us/op
+Iteration   1: 1,792 us/op
+Iteration   2: 1,760 us/op
+Iteration   3: 1,753 us/op
+Iteration   4: 1,778 us/op
+Iteration   5: 1,800 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiOrdine":
+  1,795 ┬▒(99.9%) 0,038 us/op [Average]
+  (min, avg, max) = (1,753, 1,795, 1,832), stdev = 0,025
+  CI (99.9%): [1,758, 1,833] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.2, OpenJDK 64-Bit Server VM, 21.0.13.0.2+1-LTS
+# VM invoker: C:\Users\pasquale\.jdks\ms-21.0.13.0.2\bin\java.exe
+# VM options: -Djmh.ignoreLock=true
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiOrdine
+# Parameters: (numeroComposizioni = 1000)
+
+# Run progress: 97,67% complete, ETA 00:00:20
+# Fork: 1 of 2
+# Warmup Iteration   1: 19,204 us/op
+# Warmup Iteration   2: 17,450 us/op
+# Warmup Iteration   3: 18,710 us/op
+# Warmup Iteration   4: 19,037 us/op
+# Warmup Iteration   5: 18,903 us/op
+Iteration   1: 18,730 us/op
+Iteration   2: 18,769 us/op
+Iteration   3: 18,517 us/op
+Iteration   4: 19,102 us/op
+Iteration   5: 20,074 us/op
+
+# Run progress: 98,84% complete, ETA 00:00:10
+# Fork: 2 of 2
+# Warmup Iteration   1: 18,852 us/op
+# Warmup Iteration   2: 17,101 us/op
+# Warmup Iteration   3: 16,788 us/op
+# Warmup Iteration   4: 17,682 us/op
+# Warmup Iteration   5: 17,530 us/op
+Iteration   1: 17,936 us/op
+Iteration   2: 17,688 us/op
+Iteration   3: 17,518 us/op
+Iteration   4: 17,513 us/op
+Iteration   5: 17,600 us/op
+
+
+Result "it.unisa.greenbottle.benchmark.WrapperBenchmark.getProdottiOrdine":
+  18,345 ┬▒(99.9%) 1,280 us/op [Average]
+  (min, avg, max) = (17,513, 18,345, 20,074), stdev = 0,847
+  CI (99.9%): [17,065, 19,625] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:14:53
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                     (conCategoria)  (lunghezzaTesto)  (numeroComposizioni)  (numeroDisposizioni)  (percentualeProdottiPresenti)  (prodottiNelCarrello)  Mode  Cnt   Score   Error  Units
+ComposizioneHashSetBenchmark.inserisciComposizioniConId                  N/A               N/A                    10                   N/A                            N/A                    N/A  avgt   10   0,123 ┬▒ 0,006  us/op
+ComposizioneHashSetBenchmark.inserisciComposizioniConId                  N/A               N/A                   100                   N/A                            N/A                    N/A  avgt   10   1,662 ┬▒ 0,030  us/op
+ComposizioneHashSetBenchmark.inserisciComposizioniConId                  N/A               N/A                  1000                   N/A                            N/A                    N/A  avgt   10  16,225 ┬▒ 0,748  us/op
+ComposizioneHashSetBenchmark.inserisciComposizioniTransienti             N/A               N/A                    10                   N/A                            N/A                    N/A  avgt   10   0,124 ┬▒ 0,001  us/op
+ComposizioneHashSetBenchmark.inserisciComposizioniTransienti             N/A               N/A                   100                   N/A                            N/A                    N/A  avgt   10   1,765 ┬▒ 0,027  us/op
+ComposizioneHashSetBenchmark.inserisciComposizioniTransienti             N/A               N/A                  1000                   N/A                            N/A                    N/A  avgt   10  25,935 ┬▒ 0,613  us/op
+EncryptorUtilBenchmark.decrypt                                           N/A                 8                   N/A                   N/A                            N/A                    N/A  avgt   10   2,090 ┬▒ 0,044  us/op
+EncryptorUtilBenchmark.decrypt                                           N/A                64                   N/A                   N/A                            N/A                    N/A  avgt   10   2,551 ┬▒ 0,695  us/op
+EncryptorUtilBenchmark.decrypt                                           N/A               512                   N/A                   N/A                            N/A                    N/A  avgt   10   2,428 ┬▒ 0,060  us/op
+EncryptorUtilBenchmark.encrypt                                           N/A                 8                   N/A                   N/A                            N/A                    N/A  avgt   10   2,955 ┬▒ 0,048  us/op
+EncryptorUtilBenchmark.encrypt                                           N/A                64                   N/A                   N/A                            N/A                    N/A  avgt   10   2,992 ┬▒ 0,028  us/op
+EncryptorUtilBenchmark.encrypt                                           N/A               512                   N/A                   N/A                            N/A                    N/A  avgt   10   3,311 ┬▒ 0,060  us/op
+ProdottoHashingBenchmark.equalsProdotti                                false               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   1,075 ┬▒ 0,015  ns/op
+ProdottoHashingBenchmark.equalsProdotti                                 true               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   1,072 ┬▒ 0,009  ns/op
+ProdottoHashingBenchmark.hashCodeProdotto                              false               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   0,806 ┬▒ 0,053  ns/op
+ProdottoHashingBenchmark.hashCodeProdotto                               true               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   0,778 ┬▒ 0,008  ns/op
+ProdottoHashingBenchmark.lookupConChiaveId                             false               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   2,677 ┬▒ 0,035  ns/op
+ProdottoHashingBenchmark.lookupConChiaveId                              true               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   2,676 ┬▒ 0,051  ns/op
+ProdottoHashingBenchmark.lookupConChiaveProdotto                       false               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   3,234 ┬▒ 0,046  ns/op
+ProdottoHashingBenchmark.lookupConChiaveProdotto                        true               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   3,245 ┬▒ 0,030  ns/op
+RegistrazioneFormBenchmark.validateFormNonValido                         N/A               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   4,501 ┬▒ 0,165  us/op
+RegistrazioneFormBenchmark.validateFormValido                            N/A               N/A                   N/A                   N/A                            N/A                    N/A  avgt   10   5,788 ┬▒ 0,052  us/op
+SessionCarrelloBenchmark.addToCarrelloProdottoEsistente                  N/A               N/A                   N/A                   N/A                            N/A                      1  avgt   10  15,134 ┬▒ 0,389  ns/op
+SessionCarrelloBenchmark.addToCarrelloProdottoEsistente                  N/A               N/A                   N/A                   N/A                            N/A                     10  avgt   10  15,103 ┬▒ 0,136  ns/op
+SessionCarrelloBenchmark.addToCarrelloProdottoEsistente                  N/A               N/A                   N/A                   N/A                            N/A                    100  avgt   10  14,930 ┬▒ 0,418  ns/op
+SessionCarrelloBenchmark.clearCarrello                                   N/A               N/A                   N/A                   N/A                            N/A                      1  avgt   10  28,010 ┬▒ 0,380  ns/op
+SessionCarrelloBenchmark.clearCarrello                                   N/A               N/A                   N/A                   N/A                            N/A                     10  avgt   10  27,585 ┬▒ 0,264  ns/op
+SessionCarrelloBenchmark.clearCarrello                                   N/A               N/A                   N/A                   N/A                            N/A                    100  avgt   10  86,853 ┬▒ 1,117  ns/op
+SessionCarrelloBenchmark.removeFromCarrello                              N/A               N/A                   N/A                   N/A                            N/A                      1  avgt   10  25,516 ┬▒ 0,583  ns/op
+SessionCarrelloBenchmark.removeFromCarrello                              N/A               N/A                   N/A                   N/A                            N/A                     10  avgt   10  25,636 ┬▒ 0,847  ns/op
+SessionCarrelloBenchmark.removeFromCarrello                              N/A               N/A                   N/A                   N/A                            N/A                    100  avgt   10  25,382 ┬▒ 0,572  ns/op
+SessionCarrelloRealeBenchmark.getRealCarrello                            N/A               N/A                   N/A                   N/A                            100                     10  avgt   10   0,207 ┬▒ 0,014  us/op
+SessionCarrelloRealeBenchmark.getRealCarrello                            N/A               N/A                   N/A                   N/A                            100                    100  avgt   10   2,834 ┬▒ 0,087  us/op
+SessionCarrelloRealeBenchmark.getRealCarrello                            N/A               N/A                   N/A                   N/A                            100                   1000  avgt   10  32,710 ┬▒ 1,542  us/op
+SessionCarrelloRealeBenchmark.getRealCarrello                            N/A               N/A                   N/A                   N/A                             50                     10  avgt   10   0,198 ┬▒ 0,006  us/op
+SessionCarrelloRealeBenchmark.getRealCarrello                            N/A               N/A                   N/A                   N/A                             50                    100  avgt   10   1,630 ┬▒ 0,011  us/op
+SessionCarrelloRealeBenchmark.getRealCarrello                            N/A               N/A                   N/A                   N/A                             50                   1000  avgt   10  19,278 ┬▒ 0,199  us/op
+WrapperBenchmark.getProdottiAbbonamento                                  N/A               N/A                   N/A                    10                            N/A                    N/A  avgt   10   0,134 ┬▒ 0,002  us/op
+WrapperBenchmark.getProdottiAbbonamento                                  N/A               N/A                   N/A                   100                            N/A                    N/A  avgt   10   1,868 ┬▒ 0,027  us/op
+WrapperBenchmark.getProdottiAbbonamento                                  N/A               N/A                   N/A                  1000                            N/A                    N/A  avgt   10  18,001 ┬▒ 0,443  us/op
+WrapperBenchmark.getProdottiOrdine                                       N/A               N/A                    10                   N/A                            N/A                    N/A  avgt   10   0,134 ┬▒ 0,001  us/op
+WrapperBenchmark.getProdottiOrdine                                       N/A               N/A                   100                   N/A                            N/A                    N/A  avgt   10   1,795 ┬▒ 0,038  us/op
+WrapperBenchmark.getProdottiOrdine                                       N/A               N/A                  1000                   N/A                            N/A                    N/A  avgt   10  18,345 ┬▒ 1,280  us/op

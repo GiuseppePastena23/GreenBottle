@@ -1,0 +1,30 @@
+System Metadata
+-------------------------
+CPU Model:      AMD Ryzen 7 7800X3D 8-Core Processor
+CPU Cores:      16 (8 core, SMT)
+Total Memory:   31Gi
+OS:             Microsoft Windows 11 Pro 10.0.26200
+
+JMeter Test Metadata
+-------------------------
+Start time:  2026-11-16 18:26:28
+End time:    2026-11-16 18:28:28
+JMX file:    load_testing_2.jmx
+
+Thread Groups:
+-------------------------
+TG1 -> threads: 50, ramp-up: 5, duration: 120, delay: 0
+
+Endpoints used:
+-------------------------
+/home
+/catalogo
+/catalogo?idCategoria=1&prezzoMin=1&prezzoMax=50
+/prodotto?id=${id}
+/productImg?id=${prodottoId}
+
+Notes:
+-------------------------
+Commit:        4a4b442 (improvements)
+Database:      MySQL 8.4 (Docker, greenbottledb)
+Setup:         JMeter, applicazione e MySQL sulla stessa macchina
