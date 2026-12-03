@@ -1,10 +1,10 @@
 EnergiBridge Backend Measurement Metadata
 ----------------------------------------
 Date: 2026-11-16 18:43:03
-Command: EnergyBridge CLI, campionamento 200 ms — 60 s di idle, poi 5 run da 60 s
+Command: EnergiBridge CLI, campionamento 200 ms — 60 s di idle, poi 5 run da 60 s
 EnergiBridge directory: non versionato (eseguibile esterno per Windows)
 Duration (seconds): 60 (idle) + 5 x 60 (carico)
-Output directory: files/sse-reports/improvements/energibridge/
+Output directory: sse-reports/sse-improvements/energibridge/
 JAR file: target/greenbottle-0.0.1-SNAPSHOT.jar (4a4b442)
 
 System Metadata

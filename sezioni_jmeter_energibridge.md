@@ -169,5 +169,5 @@ seguire l'impostazione del report di esempio, conviene estrarre:
 - `Response Times Over Time` dello spike test, per evidenziare il picco e il recupero;
 - `Response Time Percentiles` del load test, per la riduzione dei casi peggiori.
 
-Sono immagini da affiancare, non da sostituire alle tabelle: i numeri restano in
-`report.md`, nella radice del repository.
+Sono immagini da affiancare, non da sostituire alle tabelle: i numeri delle run restano nei
+`metadata.txt` e nei `statistics.json` di ciascuno scenario.
