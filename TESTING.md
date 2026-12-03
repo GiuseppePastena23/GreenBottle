@@ -4,22 +4,27 @@ Questa guida spiega come rilanciare le misure registrate in `sse-reports/`: test
 JMeter ed EnergiBridge. Non ripete il racconto della campagna (metodo, discussione e limiti): serve a
 chi deve rifare le prove e confrontarle con i risultati versionati.
 
-Le due campagne corrispondono a due commit: la baseline è `3b7cce4`, la versione ottimizzata è
-`4a4b442`. Per rimisurare una campagna va ricostruita l'applicazione a quel commit: piani di test e
-dati sono gli stessi.
+Le due campagne corrispondono a due versioni del codice: la baseline è la versione precedente agli
+interventi di sostenibilità, la versione ottimizzata quella che li contiene. Per rimisurare una
+campagna va ricostruita l'applicazione in quello stato: piani di test e dati sono gli stessi.
 
-> Le misure sono state eseguite **a mano**, run per run: non esiste uno script che orchestra JMeter
-> ed EnergiBridge, e i `metadata.txt` sono stati compilati leggendo i JTL e le proprietà dei piani.
-> I comandi qui sotto sono quelli realmente usati.
+> La campagna registrata è stata eseguita **a mano**, run per run, e i `metadata.txt` sono stati
+> compilati leggendo i JTL e le proprietà dei piani. Gli script in `scripts/` raccolgono gli stessi
+> comandi per ripetere la campagna: i comandi qui sotto sono quelli realmente usati, gli script li
+> automatizzano.
 
 ## 1. Prerequisiti
 
 | Strumento | Versione | Note |
 | --- | --- | --- |
 | JDK | 21 | l'applicazione gira su JDK 21; il wrapper Maven è nel repository |
-| Docker + Compose | — | solo per il container MariaDB (`mariadb:11.4`) |
+| Docker + Compose | — | solo per il container del database (`mariadb:11.4`) |
 | JMeter | 5.6.3 | non è nel repository, va installato a parte |
 | EnergiBridge | 0.0.7 | eseguibile esterno per Windows, non versionato |
+
+> La campagna registrata è stata misurata con **MySQL 8.4** in Docker, come riportano i
+> `metadata.txt`; il repository è passato a `mariadb:11.4` dopo le misure, quindi chi rimisura oggi
+> usa un database diverso da quello dei risultati versionati.
 
 Su Windows i comandi Maven usano `./mvnw.cmd`; su Linux/macOS `./mvnw`.
 
@@ -182,7 +187,8 @@ repository o le dinamiche del team e non hanno bisogno del sito acceso.
 
 **Website Carbon** (websitecarbon.com): si incolla l'URL `https://greenbottle.online` e si salva la
 schermata del risultato, che riporta il rating (da A+ a F), i grammi di CO₂ per visita, la percentuale
-di siti più pesanti e la data dell'analisi. Una cattura per campagna, sulla home.
+di siti più pesanti e la data dell'analisi. Le schermate salvate sono due nella baseline e tre negli
+improvements.
 
 **EcoIndex** (ecoindex.fr): stessa pagina e stesso URL, con punteggio su 100, peso trasferito, numero
 di richieste e numero di elementi DOM, ognuno confrontato con mediana e target. Tre schermate per
@@ -213,8 +219,8 @@ fra una schermata e l'altra.
 
 ```
 sse-reports/
-  baseline/            # commit 3b7cce4
-  sse-improvements/    # commit 4a4b442
+  baseline/            # versione precedente
+  sse-improvements/    # versione ottimizzata
     <strumento>/       # creedengo, ecoindex, energibridge, fossa, greenit, guido, jmeter, jmh, websitecarbon
 ```
 

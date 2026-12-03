@@ -206,7 +206,8 @@ Follow these steps:
    `SPRING_DATASOURCE_PASSWORD` (same value: the application connects with it) and
    `GREENBOTTLE_SECURITY_ENCRYPTION_KEY` (16, 24 or 32 characters, e.g. `openssl rand -hex 16`).
    `.env` is gitignored and is loaded automatically both by Spring Boot and by Docker Compose;
-   without the encryption key the application refuses to start;
+   an exported `GREENBOTTLE_SECURITY_ENCRYPTION_KEY` variable takes precedence over it. Without
+   the encryption key the application refuses to start;
 4. Start the database (MariaDB 11.4). On the first start the container runs
    `configurationFiles/databaseInit.sql` and `configurationFiles/databasePopulator.sql` in
    [configurationFiles](configurationFiles), so the `greenbottledb` schema is created and populated
@@ -217,7 +218,7 @@ Follow these steps:
    docker compose ps   # wait for "healthy"
    ```
 
-5. Build the application (`./mvnw` on Linux/macOS, `.\mvnw.cmd` on Windows):
+5. Build the application (`./mvnw` on Linux/macOS, `.\\mvnw.cmd` on Windows):
 
    ```bash
    ./mvnw clean package -DskipTests
