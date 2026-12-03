@@ -62,10 +62,11 @@ Follow these steps:
    loaded automatically both by Spring Boot and by Docker Compose; an exported
    `GREENBOTTLE_SECURITY_ENCRYPTION_KEY` variable takes precedence over it.
    Without the key the application refuses to start;
-6. Run `./mwnw (or .\mvnw.cmd if you're on windows) clean package` and wait for maven to build;
+6. Run `./mvnw (or .\mvnw.cmd if you're on windows) clean package` and wait for maven to build;
 7. Open and run configurationFiles/databaseInit.sql in MariaDB;
-8. Run `java -jar target/GreenBottle-1.0.jar –spring.datasource.password="<password_database>"
-   –spring.datasource.username="<username_database>"`;
+8. Run `java -jar target/greenbottle-0.0.1-SNAPSHOT.jar
+   --spring.datasource.password="<password_database>"
+   --spring.datasource.username="<username_database>"`;
 9. Optionally, you can run configurationFiles/databasePopulator.sql to populate the Database with default entities;
 10. Open your browser at `localhost:8080`.
 
