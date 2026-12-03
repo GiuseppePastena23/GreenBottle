@@ -23,6 +23,22 @@ dati sono gli stessi.
 
 Su Windows i comandi Maven usano `./mvnw.cmd`; su Linux/macOS `./mvnw`.
 
+### Script
+
+I comandi delle sezioni 5, 6 e 7 sono raccolti in tre script PowerShell per Windows, in `scripts/`:
+
+| Script | Cosa automatizza | Esempio |
+| --- | --- | --- |
+| `run_jmeter.ps1` | uno scenario JMeter con dashboard HTML e JTL fuori dal versionamento | `.\scripts\run_jmeter.ps1 -Scenario load_test -Campaign baseline` |
+| `measure_energy.ps1` | misura di riposo + 5 run: EnergiBridge con margine, poi JMeter per 60 s | `.\scripts\measure_energy.ps1 -Campaign baseline` |
+| `run_jmh.ps1` | build con `-Pbenchmarks` e sessione JMH completa in `raw_output.txt` | `.\scripts\run_jmh.ps1` |
+
+Gli script non contengono percorsi assoluti: leggono `JMETER_HOME` (che deve contenere `bin\jmeter.bat`)
+e `ENERGIBRIDGE` (percorso di `energibridge.exe`), oppure accettano `-Jmeter` e `-EnergiBridge`. Ogni
+script ha `-DryRun`, che stampa i comandi senza eseguirli. La campagna registrata è stata eseguita a
+mano con i comandi delle sezioni 5–7; gli script li riproducono, non li sostituiscono nella storia
+delle misure.
+
 ## 2. Preparare l'ambiente
 
 1. Copiare `.env.example` in `.env` e impostare `GREENBOTTLE_SECURITY_ENCRYPTION_KEY` con una stringa
@@ -137,11 +153,17 @@ jmeter -n -t load_testing_2.jmx -Jduration=60 \
 Note sulla sintassi della 0.0.7:
 
 - `-o` / `--output` è il CSV di destinazione; il comando da misurare è un argomento posizionale.
-- `-m` / `--max-execution` è la durata massima in secondi (`0` = nessun limite). Settantadue secondi
-  coprono i sessanta di carico più avvio e chiusura del generatore.
+- `-m` / `--max-execution` è la durata massima in secondi (`0` = nessun limite): con 72 si coprono i
+  sessanta di carico più avvio e chiusura del generatore (valore ricostruito, la riga di comando
+  originale non è stata conservata).
 - `-i` / `--interval` cambia il campionamento: il default è 200 ms. L'help lo dichiara in
   microsecondi, ma nei CSV la distanza fra due valori consecutivi di `Time` è di 200 ms.
 - `-Jduration=60` è necessario perché il piano di carico, da solo, durerebbe due minuti.
+
+Nei CSV la finestra registrata è di 71,9 s: contiene i 60 s di carico più il margine di avvio e
+chiusura del generatore, che sta quasi tutto prima. Il CSV parte circa dieci secondi prima dello
+`Start time` del `metadata.txt` e si chiude uno o due secondi dopo la fine del carico, quindi 72 s è
+la durata della registrazione, non del test.
 
 L'energia consumata si calcola dalla differenza di `CPU_ENERGY` fra l'ultima e la prima riga del CSV.
 Da lì si ricava l'energia per richiesta (dividendo per le richieste del JTL corrispondente) e

@@ -41,8 +41,9 @@ courses of Computer Science at University of Salerno.
 * Project's javadoc can be found in *docs* directory and at the following
   link: [Javadoc Link](https://losor2002.github.io/GreenBottle/).
 * Process documentation can be found in *projectDocs*  directory.
-* How to reproduce the measurements is described in [TESTING.md](TESTING.md); the raw results of
-  both campaigns are in the [sse-reports](sse-reports) directory.
+* How to reproduce the measurements is described in [TESTING.md](TESTING.md); the JMeter,
+  EnergiBridge and JMH runs are scripted in [scripts](scripts) (PowerShell, Windows). The raw results
+  of both campaigns are in the [sse-reports](sse-reports) directory.
 
 # Technical information
 
