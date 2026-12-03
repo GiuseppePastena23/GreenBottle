@@ -41,9 +41,9 @@ courses of Computer Science at University of Salerno.
 * Project's javadoc can be found in *docs* directory and at the following
   link: [Javadoc Link](https://losor2002.github.io/GreenBottle/).
 * Process documentation can be found in *projectDocs*  directory.
-* How to reproduce the measurements (JMeter, EnergiBridge, JMH and the analysis tools) is described in
-  [TESTING.md](TESTING.md); the results of both campaigns are indexed in
-  [sse-reports/README.md](sse-reports/README.md).
+* How to reproduce the measurements is described in [TESTING.md](TESTING.md); the raw results of
+  both campaigns are in the [sse-reports](sse-reports) directory, summarised in
+  *Measurement results* below.
 
 # Technical information
 
@@ -80,6 +80,67 @@ microbenchmarks and where the results go) is documented in [TESTING.md](TESTING.
 > ./mvnw.cmd clean package -Pbenchmarks -DskipTests
 >
 > java "-Djmh.ignoreLock=true" -jar target/greenbottle-0.0.1-SNAPSHOT-benchmarks.jar
+
+## Measurement results
+
+Two campaigns were measured on the same machine (AMD Ryzen 7 7800X3D, JDK 21, database in Docker):
+`baseline` at commit `3b7cce4` and `sse-improvements` at commit `4a4b442`. Raw data, dashboards and
+screenshots are in [sse-reports](sse-reports); every JMeter run reported zero errors.
+
+### Load tests (JMeter)
+
+| Scenario | Throughput | Mean response time | p99 |
+| --- | --- | --- | --- |
+| Load (50 threads, 2 min) | 2,085 → 10,119 req/s (+385%) | 23.4 → 4.8 ms (−79.6%) | 44 → 16 ms |
+| Soak (20 threads, 10 min) | 2,091 → 10,051 req/s (+381%) | 9.4 → 1.9 ms (−79.6%) | 20 → 7 ms |
+| Spike (150 threads, 30 s) | 2,062 → 9,807 req/s (+376%) | 72.3 → 15.0 ms (−79.3%) | 175 → 66 ms |
+| Stress (200 threads, 1 min) | 1,769 → 8,596 req/s (+386%) | 103.8 → 21.3 ms (−79.5%) | 230 → 94 ms |
+
+Per endpoint in the load scenario (mean): `/productImg` 24.8 → 0.3 ms, `/catalogo` 33.6 → 11.2 ms,
+`/catalogo` filtered 33.5 → 7.2 ms, `/prodotto` 25.0 → 4.9 ms.
+
+### Energy (EnergiBridge)
+
+| | baseline | sse-improvements |
+| --- | --- | --- |
+| Energy per run (mean of 5) | 4,623.6 J | 4,998.6 J (+8.1%) |
+| Idle | 1,569.1 J (26.4 W) | 1,550.5 J (26.0 W) |
+
+The energy runs are 60 s of the same load plan. At the throughput measured in the load scenario
+(about 4.9x), the energy per request would fall by roughly 80%. That figure is an estimate: the
+`.jtl` files are not versioned, so the requests served during the energy runs are not stored in the
+repository.
+
+### Microbenchmarks (JMH, 43 cases per campaign)
+
+| Benchmark | baseline | sse-improvements |
+| --- | --- | --- |
+| Insert transient compositions (N=1000) | 1,602 µs | 25.9 µs (−98.4%) |
+| `Prodotto.hashCode` | 24.8 ns | 0.8 ns (−96.9%) |
+| `Prodotto.equals` | 46.6 ns | 1.1 ns (−97.7%) |
+| `HashMap` lookup by `Prodotto` key | 55.0 ns | 3.2 ns (−94.1%) |
+| Order wrapper (N=1000) | 32.6 µs | 18.3 µs (−43.7%) |
+| Session cart resolution (N=1000) | 39.6 µs | 32.7 µs (−17.4%) |
+| AES-GCM encrypt (8 bytes) | 0.76 µs | 2.96 µs (+290%, random IV) |
+
+Benchmarks the optimizations did not target move by less than about 10%; the AES-GCM cost is a
+deliberate security change (random IV per encryption), not a regression of the hashing work.
+
+### Analysis tools
+
+| Tool | baseline | sse-improvements |
+| --- | --- | --- |
+| Creedengo (SonarQube) | 331 / 4 / 1 issues on the three rules shown in the screenshots | 0 issues, 0 accepted |
+| EcoIndex | 1.646 MB page, 57 DOM elements, 16 requests | 0.123 MB (−92.5%), 62 elements, 16 requests |
+| GreenIT | `/catalogo` EcoIndex B, page 455.8 kB | `/catalogo` EcoIndex A, page 121 kB |
+| Website Carbon | rating B, 0.14 g CO₂ per view, cleaner than 66% of pages | rating A+, < 0.01 g, cleaner than 99% |
+| Fossa | 4 issues (3 flagged licenses, 1 denied), license scan failing | 0 issues, all checks passed |
+
+Guido analyses the team's dynamics rather than the code, so it has no before/after metric: its
+screenshots are in `sse-reports/*/guido/`.
+
+Creedengo's quality gate still reports *Failed* for a new-code condition (coverage on new code is
+2.8%), not because of open issues.
 
 ## Built With
 

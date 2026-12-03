@@ -17,7 +17,7 @@ dati sono gli stessi.
 | Strumento | Versione | Note |
 | --- | --- | --- |
 | JDK | 21 | l'applicazione gira su JDK 21; il wrapper Maven è nel repository |
-| Docker + Compose | — | solo per il container MySQL |
+| Docker + Compose | — | solo per il container MariaDB (`mariadb:11.4`) |
 | JMeter | 5.6.3 | non è nel repository, va installato a parte |
 | EnergiBridge | 0.0.7 | eseguibile esterno per Windows, non versionato |
 
@@ -30,7 +30,7 @@ Su Windows i comandi Maven usano `./mvnw.cmd`; su Linux/macOS `./mvnw`.
 2. Avviare solo il database:
 
    ```bash
-   docker compose up -d mysql
+   docker compose up -d mariadb
    docker compose ps
    ```
 
@@ -155,8 +155,8 @@ generatore di carico e database: il confronto va fatto **per richiesta**, mai pe
 Le schermate degli strumenti di analisi non hanno un comando da rilanciare: si aprono nel browser e si
 salvano a mano. Tre di loro analizzano **pagine** e richiedono l'applicazione raggiungibile da
 Internet, ed è per questo che il `docker-compose.yml` include il servizio `cloudflared`: un tunnel
-Cloudflare espone l'applicazione su `https://greenbottle.online`. Gli altri tre analizzano il codice
-o le dipendenze e non hanno bisogno del sito acceso.
+Cloudflare espone l'applicazione su `https://greenbottle.online`. Gli altri tre analizzano il
+repository o le dinamiche del team e non hanno bisogno del sito acceso.
 
 **Website Carbon** (websitecarbon.com): si incolla l'URL `https://greenbottle.online` e si salva la
 schermata del risultato, che riporta il rating (da A+ a F), i grammi di CO₂ per visita, la percentuale
@@ -180,7 +180,9 @@ rimasti aperti.
 
 **Fossa**: scansione delle dipendenze e delle licenze sul repository, con le schermate del report.
 
-**Guido**: analisi statica del codice Java, due schermate per campagna.
+**Guido**: non analizza il codice ma le dinamiche del team (dispersione culturale e community smell):
+tre schermate nella baseline e due negli improvements, con i valori di dispersione e la lista degli
+smell rilevati.
 
 Tutte le catture sono state fatte a mano, sulla build di ciascuna campagna, senza modificare il codice
 fra una schermata e l'altra.
@@ -207,6 +209,6 @@ sse-reports/
   forma equivalente con i flag della 0.0.7.
 - Lo script Python che aggregava `statistics.json` e i CSV in tabelle è andato perso con `clean`
   (stava in `target/`): i numeri aggregati restano nei documenti della campagna e nei `metadata.txt`.
-- Le misure dipendono dalla macchina (CPU, JDK, MySQL in container, client e server sullo stesso
+- Le misure dipendono dalla macchina (CPU, JDK, MariaDB in container, client e server sullo stesso
   host): i valori assoluti non sono trasferibili, mentre i rapporti fra le due campagne restano
   validi perché misurati nelle stesse condizioni.
