@@ -71,6 +71,11 @@ With Docker Compose, copy `.env.example` to `.env`, fill in the values and run
 
 ## Running Benchmarks
 
+The full measurement procedure (JMeter load/soak/spike/stress, EnergiBridge energy runs, JMH
+microbenchmarks and where the results go) is documented in [TESTING.md](TESTING.md).
+
+> ./mvnw.cmd clean package -Pbenchmarks -DskipTests
+>
 > java "-Djmh.ignoreLock=true" -jar target/greenbottle-0.0.1-SNAPSHOT-benchmarks.jar
 
 ## Built With

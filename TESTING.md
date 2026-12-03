@@ -1,0 +1,178 @@
+# Come riprodurre le misure
+
+Questa guida spiega come rilanciare le misure registrate in `sse-reports/`: test automatici, JMH,
+JMeter ed EnergiBridge. Non ripete il racconto della campagna (metodo, discussione e limiti stanno
+in `sezioni_jmeter_energibridge.md`); serve a chi deve rifare le prove e confrontarle con i risultati
+versionati.
+
+Le due campagne corrispondono a due commit: la baseline è `3b7cce4`, la versione ottimizzata è
+`4a4b442`. Per rimisurare una campagna va ricostruita l'applicazione a quel commit: piani di test e
+dati sono gli stessi.
+
+> Le misure sono state eseguite **a mano**, run per run: non esiste uno script che orchestra JMeter
+> ed EnergiBridge, e i `metadata.txt` sono stati compilati leggendo i JTL e le proprietà dei piani.
+> I comandi qui sotto sono quelli realmente usati.
+
+## 1. Prerequisiti
+
+| Strumento | Versione | Note |
+| --- | --- | --- |
+| JDK | 21 | l'applicazione gira su JDK 21; il wrapper Maven è nel repository |
+| Docker + Compose | — | solo per il container MySQL |
+| JMeter | 5.6.3 | non è nel repository, va installato a parte |
+| EnergiBridge | 0.0.7 | eseguibile esterno per Windows, non versionato |
+
+Su Windows i comandi Maven usano `./mvnw.cmd`; su Linux/macOS `./mvnw`.
+
+## 2. Preparare l'ambiente
+
+1. Copiare `.env.example` in `.env` e impostare `GREENBOTTLE_SECURITY_ENCRYPTION_KEY` con una stringa
+   di 16, 24 o 32 caratteri: senza la chiave l'applicazione non parte.
+2. Avviare solo il database:
+
+   ```bash
+   docker compose up -d mysql
+   docker compose ps
+   ```
+
+   Al primo avvio il container esegue `configurationFiles/databaseInit.sql` e
+   `configurationFiles/databasePopulator.sql`, quindi il database `greenbottledb` contiene tre
+   prodotti (id 2, 3 e 4) e tre categorie. `docker compose ps` deve riportare `healthy`.
+   Non lanciare `docker compose up` senza argomenti: il servizio `cloudflared` richiede un token
+   che non serve alle misure.
+3. Costruire l'applicazione:
+
+   ```bash
+   ./mvnw.cmd clean package -DskipTests
+   ```
+
+   Il comando deve finire con `BUILD SUCCESS` e produrre `target/greenbottle-0.0.1-SNAPSHOT.jar`.
+4. Avviare l'applicazione e verificare che risponda:
+
+   ```bash
+   java -jar target/greenbottle-0.0.1-SNAPSHOT.jar
+   ```
+
+   Devono restituire 200 la home, il catalogo con tre card, la scheda di un prodotto e l'immagine.
+   Prima di misurare conviene scaldare la JVM con qualche centinaio di richieste, altrimenti il
+   primo scenario paga compilazione JIT e caricamento delle classi.
+
+## 3. Test automatici
+
+```bash
+./mvnw.cmd test
+```
+
+Serve il database attivo: la configurazione di test usa `greenbottledbtest`, creato al volo e
+ricostruito a ogni esecuzione. I risultati finiscono in `target/surefire-reports/`. La prova è
+superata se il riepilogo riporta zero fallimenti e zero errori.
+
+## 4. Microbenchmark (JMH)
+
+I benchmark non fanno parte del build normale: stanno in `src/benchmarks/java` e si compilano solo
+con il profilo `benchmarks`.
+
+```bash
+./mvnw.cmd clean package -Pbenchmarks -DskipTests
+java "-Djmh.ignoreLock=true" -jar target/greenbottle-0.0.1-SNAPSHOT-benchmarks.jar -l
+java "-Djmh.ignoreLock=true" -jar target/greenbottle-0.0.1-SNAPSHOT-benchmarks.jar \
+     > sse-reports/sse-improvements/jmh/raw_output.txt
+```
+
+L'opzione `-l` elenca i benchmark disponibili. L'esecuzione completa richiede alcuni minuti e non
+usa né il database né la rete: misura solo la JVM. Da `raw_output.txt` derivano `results.csv` e
+`results.xlsx`; le dashboard del confronto stanno in `sse-reports/sse-improvements/jmh/report/`.
+
+## 5. Carico (JMeter)
+
+I quattro piani stanno in `jmeter/`, insieme a `ids.csv` (gli id 2, 3 e 4 che alimentano la
+richiesta alla scheda prodotto). Ogni iterazione fa cinque richieste, una per endpoint: home,
+catalogo, catalogo filtrato, scheda prodotto e immagine. L'id dell'immagine viene estratto dalla
+risposta del catalogo con un'espressione regolare, quindi ogni iterazione chiede un'immagine che
+compare davvero nella pagina. Ogni campionatore ha un'asserzione sul codice 200; il profilo di
+stress aggiunge un'asserzione sulla durata massima della risposta del catalogo (tre secondi).
+
+| Profilo | Piano | Thread | Rampa | Durata | A cosa serve |
+| --- | --- | --- | --- | --- | --- |
+| Load | `load_testing_2.jmx` | 50 | 5 s | 2 min | situazione nominale |
+| Soak | `soak_testing_2.jmx` | 20 | 20 s | 10 min | memoria, cache, pool di connessioni |
+| Spike | `spike_testing_2.jmx` | 150 | 1 s | 30 s | picco improvviso di traffico |
+| Stress | `stress_testing_2.jmx` | 200 | 10 s | 1 min | oltre la capacità nominale |
+
+L'esecuzione è sempre non grafica, e va lanciata **dalla cartella `jmeter/`** perché il CSV Data Set
+usa un percorso relativo:
+
+```bash
+cd jmeter
+jmeter -n -t load_testing_2.jmx \
+       -l ../sse-reports/baseline/jmeter/load_test/results.jtl \
+       -e -o ../sse-reports/baseline/jmeter/load_test/report
+```
+
+`-e -o` genera anche la dashboard HTML e `statistics.json`, da cui si leggono media, percentili,
+throughput ed errori. Se `report/` esiste già JMeter si rifiuta di sovrascriverla: va rimossa prima.
+La prova è valida se il riepilogo riporta zero errori e se la durata del JTL corrisponde a quella
+dello scenario.
+
+I file `.jtl` **non sono versionati** (da 10 a 700 MB): si rigenerano con lo stesso comando. Restano
+nel repository `metadata.txt` e la cartella `report/`. I dati della macchina, gli orari letti dal
+JTL, il piano e gli endpoint usati stanno in `metadata.txt`, che è compilato a mano e non viene letto
+da nessuno strumento.
+
+## 6. Energia (EnergiBridge)
+
+La misura energetica riprende il profilo di carico e lo ripete cinque volte, preceduto da un minuto
+di riposo a sistema acceso. Si avvia EnergiBridge e subito dopo JMeter, in due terminali:
+
+```bash
+# riposo: un minuto senza carico
+energibridge.exe -o sse-reports/<campagna>/energibridge/energy-idle-<data>_<ora>.csv -m 60
+
+# ogni run: EnergiBridge in un terminale, JMeter in un altro
+energibridge.exe -o sse-reports/<campagna>/energibridge/energy-backend-<data>_<ora>.csv -m 72
+cd jmeter
+jmeter -n -t load_testing_2.jmx -Jduration=60 \
+       -l ../sse-reports/<campagna>/energibridge/run_<N>.jtl
+```
+
+Note sulla sintassi della 0.0.7:
+
+- `-o` / `--output` è il CSV di destinazione; il comando da misurare è un argomento posizionale.
+- `-m` / `--max-execution` è la durata massima in secondi (`0` = nessun limite). Settantadue secondi
+  coprono i sessanta di carico più avvio e chiusura del generatore.
+- `-i` / `--interval` cambia il campionamento: il default è 200 ms. L'help lo dichiara in
+  microsecondi, ma nei CSV la distanza fra due valori consecutivi di `Time` è di 200 ms.
+- `-Jduration=60` è necessario perché il piano di carico, da solo, durerebbe due minuti.
+
+L'energia consumata si calcola dalla differenza di `CPU_ENERGY` fra l'ultima e la prima riga del CSV.
+Da lì si ricava l'energia per richiesta (dividendo per le richieste del JTL corrispondente) e
+l'energia al netto del riposo (sottraendo la potenza a sistema fermo per la durata). Due colonne
+vanno ignorate: `Delta` è l'intervallo di campionamento, e `CORE0_ENERGY` va in reset (valori
+negativi e salti di decine di migliaia di joule). Il contatore è di package e comprende anche
+generatore di carico e database: il confronto va fatto **per richiesta**, mai per singola run.
+
+## 7. Dove finiscono i risultati
+
+```
+sse-reports/
+  baseline/            # commit 3b7cce4
+  sse-improvements/    # commit 4a4b442
+    <strumento>/       # creedengo, ecoindex, energibridge, fossa, greenit, guido, jmeter, jmh, websitecarbon
+```
+
+- `jmeter/<scenario>/`: `metadata.txt` e `report/` (dashboard HTML + `statistics.json`), senza JTL.
+- `energibridge/`: i CSV delle run, la misura di riposo e `metadata.txt`.
+- `jmh/`: `raw_output.txt`, `results.csv`, `results.xlsx` e `report/` con la dashboard, in entrambe le
+  campagne (`sse-reports/baseline/jmh/` è la run del 12 novembre 2026). Gli improvements hanno anche
+  `report/summary_before_after.html`, che confronta le due run.
+- Gli altri strumenti contengono le schermate, con nomi `<strumento>-<before|after>_<n>`.
+
+## 8. Cosa non è riproducibile
+
+- La riga di comando EnergiBridge della campagna non è stata conservata: quella della sezione 6 è la
+  forma equivalente con i flag della 0.0.7.
+- Lo script Python che aggregava `statistics.json` e i CSV in tabelle è andato perso con `clean`
+  (stava in `target/`): i numeri aggregati restano nei documenti della campagna e nei `metadata.txt`.
+- Le misure dipendono dalla macchina (CPU, JDK, MySQL in container, client e server sullo stesso
+  host): i valori assoluti non sono trasferibili, mentre i rapporti fra le due campagne restano
+  validi perché misurati nelle stesse condizioni.
