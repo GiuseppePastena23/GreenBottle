@@ -35,16 +35,9 @@ La nuova esecuzione dei microbenchmark JMH dimostra in modo inequivocabile l'eff
 
 ---
 
-## 2. Risposta sul Container Docker con il Database
+## 2. Analisi Dettagliata per Suite di Test
 
-Come confermato dai risultati: **l'assenza del container Docker con il database NON ha causato alcun problema.**  
-I microbenchmark JMH di GreenBottle testano esclusivamente logica algoritmica, strutture dati e serializzazione in-memory su JVM isolate. Tutti i 43 benchmark sono stati completati regolarmente e senza errori in 14 minuti e 53 secondi.
-
----
-
-## 3. Analisi Dettagliata per Suite di Test
-
-### 3.1. ComposizioneHashSetBenchmark
+### 2.1. ComposizioneHashSetBenchmark
 Misura il tempo di costruzione dell'`HashSet<Composizione>` (eseguito dal controller durante la creazione dell'ordine).
 
 | Dimensione ($N$) | Con ID (µs/op) | Pre-Fix Transienti (µs/op) | Post-Fix Transienti (µs/op) | Miglioramento (%) | Fattore Velocità |
@@ -65,7 +58,7 @@ ha eliminato le collisioni a catena. Nella versione precedente, le entità con `
 
 ---
 
-### 3.2. ProdottoHashingBenchmark
+### 2.2. ProdottoHashingBenchmark
 Misura l'efficienza delle operazioni su `HashMap` e dei contratti `equals`/`hashCode` dell'entità `Prodotto`.
 
 | Operazione | Parametro Categoria | Pre-Fix (Baseline) | Post-Fix (Nuovo Run) | Miglioramento (%) |
@@ -84,7 +77,7 @@ Con `@EqualsAndHashCode(onlyExplicitlyIncluded = true)` e `@EqualsAndHashCode.In
 
 ---
 
-### 3.3. WrapperBenchmark
+### 2.3. WrapperBenchmark
 Misura la conversione delle collezioni di dominio in mappe di riepilogo per le viste.
 
 | Operazione | Dimensione (N) | Pre-Fix (Baseline) | Post-Fix (Nuovo Run) | Miglioramento (%) |
@@ -98,20 +91,19 @@ Misura la conversione delle collezioni di dominio in mappe di riepilogo per le v
 
 ---
 
-### 3.4. SessionCarrello & EncryptorUtil
+### 2.4. SessionCarrello & EncryptorUtil
 
 - **`SessionCarrello`**:
-  - `addToCarrelloProdottoEsistente`: **14.93 - 15.13 ns/op** (perfetto $O(1)$).
-  - `removeFromCarrello`: **25.38 - 25.64 ns/op** (perfetto $O(1)$).
-  - `clearCarrello`: **27.5 - 86.8 ns/op** (reset istantaneo dei bucket).
+  - `addToCarrelloProdottoEsistente`: **14.93 - 15.13 ns/op**.
+  - `removeFromCarrello`: **25.38 - 25.64 ns/op**.
+  - `clearCarrello`: **27.5 - 86.8 ns/op**.
 - **`EncryptorUtil`**:
   - `encrypt`: **2.96 - 3.31 µs/op**.
   - `decrypt`: **2.09 - 2.55 µs/op**.
-  - Offre piena sicurezza crittografica con crittografia autenticata (AEAD) AES-GCM e vettore di inizializzazione casuale (IV) conforme agli standard OWASP.
 
 ---
 
-## 4. Tabella Comparativa Completa di Tutti i 43 Benchmark
+## 3. Tabella Comparativa Completa di Tutti i 43 Benchmark
 
 | Benchmark | Parametri | Pre-Fix (Baseline) | Post-Fix (Nuovo Run) | Variazione (%) | Note |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -161,7 +153,7 @@ Misura la conversione delle collezioni di dominio in mappe di riepilogo per le v
 
 ---
 
-## 5. Grafico Comparativo: Prima vs Dopo le Ottimizzazioni
+## 4. Grafico Comparativo: Prima vs Dopo le Ottimizzazioni
 
 ```mermaid
 xychart-beta
@@ -184,7 +176,7 @@ xychart-beta
 
 ---
 
-## 6. Conclusioni
+## 5. Conclusioni
 
 Tutte le criticità prestazionali architetturali individuate nella baseline iniziale sono state pienamente risolte:
 1. **Composizione**: il difetto di complessità $O(N^2)$ nell'inserimento in `HashSet` è stato rimosso; i tempi sono scesi del **98.4%**.
